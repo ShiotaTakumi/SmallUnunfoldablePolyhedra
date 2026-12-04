@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0 (unreleased)
+
+- The four polyhedra Q, CF7, T7 and ON7, with integer coordinates (`polyhedra/`).
+- `check.py`: checks exactly that a polyhedron is topologically convex and that every edge unfolding
+  of it overlaps (Python standard library only).
+- Tests, and the documents `docs/polyhedra.md`, `docs/verification.md` and `docs/format.md`.
+- Animations of all edge unfoldings of the four polyhedra (`docs/img/`, made by `tools/unfoldings_svg.py`),
+  and a page that shows them one page at a time (`docs/unfoldings.html`).
