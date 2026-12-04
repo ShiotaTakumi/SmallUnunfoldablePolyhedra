@@ -1,0 +1,20 @@
+{
+  "name": "Q",
+  "name_origin": "quadrangular pyramid",
+  "description": "A quadrangular pyramid with apex p over the non-convex base abcd (reflex at d).",
+  "vertex_labels": ["a", "b", "c", "d", "p"],
+  "vertices": [
+    [7, 4, 0],
+    [-6, -3, 0],
+    [3, 1, 0],
+    [0, 0, 0],
+    [3, 2, 1]
+  ],
+  "faces": [
+    [3, 2, 1, 0],
+    [4, 0, 1],
+    [4, 1, 2],
+    [4, 2, 3],
+    [4, 3, 0]
+  ]
+}
