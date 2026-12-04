@@ -19,7 +19,7 @@ and Ryuhei Uehara (Japan Advanced Institute of Science and Technology).
 *The 45 edge unfoldings of Q, in the order of `python3 check.py -v polyhedra/Q.json`. Each opens
 from the closed pyramid, and the regions where two faces overlap turn red. The picture is drawn in
 floating point by [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py); the proof that every
-unfolding overlaps is `check.py`.*
+unfolding overlaps is `check.py`. The same for CF7, T7 and ON7: [docs/img/](docs/img/README.md).*
 
 ## Background
 
@@ -115,7 +115,7 @@ The same with `make`:
 | `make check` | `python3 check.py --all` | 1 s |
 | `make test` | The tests in [`tests/`](tests) | 2.5 s |
 | `make docs` | Regenerates [docs/polyhedra.md](docs/polyhedra.md) from the data and the results of `check.py` | 1 s |
-| `make figures` | Regenerates the animations in `docs/img/`: the one of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings, shown by [docs/unfoldings.html](docs/unfoldings.html) | 20 s |
+| `make figures` | Regenerates the animations in `docs/img/`: the one of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings; then the pages that show them on GitHub ([docs/img/README.md](docs/img/README.md)) | 20 s |
 
 Measured on macOS 26.5 (arm64) with Python 3.12. `check.py --all` and the tests were also run with
 Python 3.9 and 3.15, with the same results.
@@ -190,10 +190,11 @@ Takumi Shiota takes full responsibility for the contents of this repository.
 | [`docs/verification.md`](docs/verification.md) | What each step checks, how, and what has to be trusted |
 | [`docs/format.md`](docs/format.md) | The input format, and the error messages |
 | [`tests/`](tests) | Tests of the checker |
-| [`docs/img/`](docs/img) | Animations of the edge unfoldings (generated): `Q_unfoldings.svg`, and `CF7_unfoldings/`, `T7_unfoldings/`, `ON7_unfoldings/` in pages of 45 |
-| [`docs/unfoldings.html`](docs/unfoldings.html) | A page that shows the animations one page at a time (open it in a browser) |
+| [`docs/img/`](docs/img/README.md) | Animations of the edge unfoldings (generated): `Q_unfoldings.svg`, and `CF7_unfoldings/`, `T7_unfoldings/`, `ON7_unfoldings/` in pages of 45, each with a Markdown page to see it on GitHub |
+| [`docs/unfoldings.html`](docs/unfoldings.html) | The same pages, outside GitHub: open it in a browser and turn the pages with the arrow keys |
 | [`tools/polyhedra_md.py`](tools/polyhedra_md.py) | Writes `docs/polyhedra.md` |
 | [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py) | Writes the animations |
+| [`tools/unfoldings_md.py`](tools/unfoldings_md.py) | Writes the Markdown pages in `docs/img/` |
 | [`CHANGELOG.md`](CHANGELOG.md), [`PROVENANCE.md`](PROVENANCE.md) | Versions; where the files come from |
 
 ## Citation, licence

@@ -7,4 +7,5 @@
   of it overlaps (Python standard library only).
 - Tests, and the documents `docs/polyhedra.md`, `docs/verification.md` and `docs/format.md`.
 - Animations of all edge unfoldings of the four polyhedra (`docs/img/`, made by `tools/unfoldings_svg.py`),
-  and a page that shows them one page at a time (`docs/unfoldings.html`).
+  with Markdown pages that show them one page at a time on GitHub (`docs/img/README.md`, made by
+  `tools/unfoldings_md.py`) and an HTML page that does the same in a browser (`docs/unfoldings.html`).

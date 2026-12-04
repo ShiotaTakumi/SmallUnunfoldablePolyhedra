@@ -34,7 +34,7 @@ the public record starts with the first commit of this repository and its releas
 
 ## What was written anew
 
-- `check.py`, the tests, `tools/polyhedra_md.py` and all documents. The working repository checks the
+- `check.py`, the tests, `tools/polyhedra_md.py`, `tools/unfoldings_md.py` and all documents. The working repository checks the
   same facts with other programs, some of which need NumPy or mpmath and some of which handle only
   convex faces. `check.py` replaces them with one program that needs only the Python standard
   library and handles non-convex faces.
