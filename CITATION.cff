@@ -26,6 +26,7 @@ authors:
   - family-names: Uehara
     given-names: Ryuhei
     affiliation: "Japan Advanced Institute of Science and Technology"
+    orcid: "https://orcid.org/0000-0003-0895-3765"
 repository-code: "https://github.com/ShiotaTakumi/SmallUnunfoldablePolyhedra"
 license: MIT
 version: "1.0.0"
