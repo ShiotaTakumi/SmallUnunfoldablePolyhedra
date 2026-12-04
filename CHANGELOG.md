@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-05)
 
 - The four polyhedra Q, CF7, T7 and ON7, with integer coordinates (`polyhedra/`).
 - `check.py`: checks exactly that a polyhedron is topologically convex and that every edge unfolding

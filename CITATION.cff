@@ -30,6 +30,7 @@ authors:
 repository-code: "https://github.com/ShiotaTakumi/SmallUnunfoldablePolyhedra"
 license: MIT
 version: "1.0.0"
+date-released: "2026-12-05"
 keywords:
   - edge unfolding
   - ununfoldable polyhedron
