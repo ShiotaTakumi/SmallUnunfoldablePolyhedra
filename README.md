@@ -203,7 +203,9 @@ Takumi Shiota takes full responsibility for the contents of this repository.
 ## Citation, licence
 
 - To cite this repository: [CITATION.cff](CITATION.cff) (GitHub shows it under "Cite this
-  repository").
+  repository"). Archived at Zenodo: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24837762.svg)](https://doi.org/10.5281/zenodo.24837762)
+  - All versions: <https://doi.org/10.5281/zenodo.24837762>
+  - Version 1.0.0 (2026-12-05): <https://doi.org/10.5281/zenodo.24837763>
 - Licence: MIT ([LICENSE](LICENSE)). It covers the program, the coordinates and the documents.
 
 ## References
