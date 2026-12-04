@@ -19,7 +19,10 @@ and Ryuhei Uehara (Japan Advanced Institute of Science and Technology).
 *The 45 edge unfoldings of Q, in the order of `python3 check.py -v polyhedra/Q.json`. Each opens
 from the closed pyramid, and the regions where two faces overlap turn red. The picture is drawn in
 floating point by [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py); the proof that every
-unfolding overlaps is `check.py`. The same for CF7, T7 and ON7: [docs/img/](docs/img/README.md).*
+unfolding overlaps is `check.py`.*
+
+**The animations of all edge unfoldings of the four polyhedra, 45 to a page:
+[docs/img/README.md](docs/img/README.md).**
 
 ## Background
 
