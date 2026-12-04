@@ -18,9 +18,11 @@ docs:
 	$(PYTHON) tools/polyhedra_md.py > docs/polyhedra.md
 
 # Regenerate the animations of the edge unfoldings: docs/img/Q_unfoldings.svg (shown in README.md),
-# and pages of 45 for the others in docs/img/<name>_unfoldings/ (seen with docs/unfoldings.html).
+# and pages of 45 for the others in docs/img/<name>_unfoldings/; then the Markdown pages that show
+# them on GitHub (docs/img/README.md and one page for each SVG). docs/unfoldings.html shows the same.
 figures:
 	for p in Q CF7 T7 ON7; do $(PYTHON) tools/unfoldings_svg.py polyhedra/$$p.json || exit 1; done
+	$(PYTHON) tools/unfoldings_md.py
 
 clean:
 	rm -rf __pycache__ tests/__pycache__ tools/__pycache__
