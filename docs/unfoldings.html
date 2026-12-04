@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edge unfoldings of Q, CF7, T7 and ON7</title>
+<style>
+  body { margin: 24px; font-family: system-ui, sans-serif; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  button { font: inherit; padding: 4px 12px; border: 1px solid #999; border-radius: 4px; background: #fff; cursor: pointer; }
+  button.on { background: #222; color: #fff; border-color: #222; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  #where { min-width: 26em; }
+  img { display: block; max-width: 100%; height: auto; border: 0; }
+  p { max-width: 904px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>Edge unfoldings of Q, CF7, T7 and ON7</h1>
+<div class="bar" id="names"></div>
+<div class="bar">
+  <button id="prev">&larr; previous</button>
+  <button id="next">next &rarr;</button>
+  <span id="where"></span>
+</div>
+<img id="page" width="904" height="525" alt="">
+<p>Each cell is one edge unfolding, in the order of <code>python3 check.py -v polyhedra/NAME.json</code>.
+The closed polyhedron opens into the unfolding, and the regions where two faces overlap turn red.
+The pictures are drawn in floating point by <code>tools/unfoldings_svg.py</code> (<code>make figures</code>);
+the proof that every unfolding overlaps is <code>check.py</code>. The arrow keys turn the pages.</p>
+<script>
+  // Pages of 45 unfoldings written by tools/unfoldings_svg.py: [number of pages, number of unfoldings].
+  const BOOK = { Q: [1, 45], CF7: [13, 585], T7: [34, 1488], ON7: [13, 585] };
+  const PER_PAGE = 45;
+  let name = "Q", page = 1;
+
+  function src(n, p) {
+    return BOOK[n][0] === 1 ? "img/" + n + "_unfoldings.svg" : "img/" + n + "_unfoldings/" + String(p).padStart(2, "0") + ".svg";
+  }
+  function show() {
+    const [pages, total] = BOOK[name];
+    page = Math.min(Math.max(page, 1), pages);
+    const img = document.getElementById("page");
+    img.src = src(name, page);
+    img.alt = name + ", page " + page;
+    const first = (page - 1) * PER_PAGE + 1, last = Math.min(page * PER_PAGE, total);
+    document.getElementById("where").textContent =
+      name + ": page " + page + " of " + pages + " (edge unfoldings " + first + " to " + last + " of " + total + ")";
+    document.getElementById("prev").disabled = page === 1;
+    document.getElementById("next").disabled = page === pages;
+    document.querySelectorAll("#names button").forEach(function (b) { b.classList.toggle("on", b.textContent === name); });
+    history.replaceState(null, "", "#" + name + "/" + page);
+  }
+  Object.keys(BOOK).forEach(function (n) {
+    const b = document.createElement("button");
+    b.textContent = n;
+    b.onclick = function () { name = n; page = 1; show(); };
+    document.getElementById("names").appendChild(b);
+  });
+  document.getElementById("prev").onclick = function () { page--; show(); };
+  document.getElementById("next").onclick = function () { page++; show(); };
+  addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { page--; show(); }
+    if (e.key === "ArrowRight") { page++; show(); }
+  });
+  const m = /^#(\w+)\/(\d+)$/.exec(location.hash);
+  if (m && BOOK[m[1]]) { name = m[1]; page = +m[2]; }
+  show();
+</script>
+</body>
+</html>
