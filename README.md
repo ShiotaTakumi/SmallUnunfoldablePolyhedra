@@ -168,6 +168,12 @@ not prove that they are free of overlap: the program proves overlap, never its a
 - Proofs of the four results that can be followed by hand, and how the polyhedra were found, will
   be in the paper (in preparation). They are not in this repository.
 
+## Talk
+
+The four polyhedra were presented at the 41st meeting on the science, mathematics and education of
+origami (Japan Origami Academic Society, University of Tsukuba, 14 November 2026):
+[slides (in Japanese)](https://shiotatakumi.github.io/MyPage/contents/261114-Ununfoldable-JOSME-41/).
+
 ## Use of AI
 
 The program, the tests, the tools, the figures and the documents of this repository were written
