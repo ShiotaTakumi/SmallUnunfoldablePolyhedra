@@ -11,7 +11,9 @@ abstract: >-
   8 faces), T7 has only triangular faces (7 vertices, 10 faces), and ON7 has only one vertex of
   negative curvature (7 vertices, 8 faces). The checker verifies with exact rational arithmetic that
   the input is a topologically convex polyhedron, enumerates every edge unfolding, and verifies a
-  witness of overlap in each with interval arithmetic.
+  witness of overlap in each with interval arithmetic. The program, the tests, the tools, the figures and the
+  documents were written with the help of an AI assistant (Claude Opus 5.5, Anthropic); the authors
+  checked all of them, and Takumi Shiota takes full responsibility for the contents.
 authors:
   - family-names: Shiota
     given-names: Takumi

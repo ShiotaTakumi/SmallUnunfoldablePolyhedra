@@ -162,12 +162,17 @@ not prove that they are free of overlap: the program proves overlap, never its a
 
 - Everything that `check.py` reports as PASS is exact: steps 1 to 3 use rational arithmetic, and
   steps 4 and 5 use interval arithmetic that rounds outward.
-- `check.py` was written for this repository with the help of an AI assistant (Claude Opus 5.5), and
-  checked by the authors. Its results agree with earlier computations made with other programs in
-  our working repository (see [PROVENANCE.md](PROVENANCE.md)), and the tests in [`tests/`](tests)
+- The results of `check.py` agree with earlier computations made with other programs in our
+  working repository (see [PROVENANCE.md](PROVENANCE.md)), and the tests in [`tests/`](tests)
   include polyhedra that do have edge unfoldings without overlap.
 - Proofs of the four results that can be followed by hand, and how the polyhedra were found, will
   be in the paper (in preparation). They are not in this repository.
+
+## Use of AI
+
+The program, the tests, the tools, the figures and the documents of this repository were written
+with the help of an AI assistant (Claude Opus 5.5, Anthropic). The authors checked all of them.
+Takumi Shiota takes full responsibility for the contents of this repository.
 
 ## Layout
 
