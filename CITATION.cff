@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+type: software
+title: "Small Ununfoldable Polyhedra: four small polyhedra all of whose edge unfoldings overlap, with an exact checker"
+abstract: >-
+  Four topologically convex polyhedra all of whose edge unfoldings overlap, given by integer
+  coordinates, and a program that checks this exactly with the Python standard library only. Q is a
+  quadrangular pyramid with 5 vertices and 5 faces; it refutes the conjecture of Akitaya et al. that
+  every polyhedron with fewer than 6 vertices or fewer than 6 faces has a non-overlapping edge
+  unfolding, and it has the fewest possible vertices and faces. CF7 has only convex faces (7 vertices,
+  8 faces), T7 has only triangular faces (7 vertices, 10 faces), and ON7 has only one vertex of
+  negative curvature (7 vertices, 8 faces). The checker verifies with exact rational arithmetic that
+  the input is a topologically convex polyhedron, enumerates every edge unfolding, and verifies a
+  witness of overlap in each with interval arithmetic.
+authors:
+  - family-names: Shiota
+    given-names: Takumi
+    affiliation: "University of Hyogo"
+    orcid: "https://orcid.org/0009-0002-5181-324X"
+  - family-names: Kamata
+    given-names: Tonan
+    affiliation: "Japan Advanced Institute of Science and Technology"
+    orcid: "https://orcid.org/0009-0001-9786-9751"
+  - family-names: Uehara
+    given-names: Ryuhei
+    affiliation: "Japan Advanced Institute of Science and Technology"
+repository-code: "https://github.com/ShiotaTakumi/SmallUnunfoldablePolyhedra"
+license: MIT
+version: "1.0.0"
+keywords:
+  - edge unfolding
+  - ununfoldable polyhedron
+  - net
+  - "Dürer's problem"
+  - computational geometry
+  - interval arithmetic
+references:
+  - type: article
+    title: "Ununfoldable polyhedra with 6 vertices or 6 faces"
+    authors:
+      - family-names: Akitaya
+        given-names: "Hugo A."
+      - family-names: Demaine
+        given-names: "Erik D."
+      - family-names: Eppstein
+        given-names: David
+      - family-names: Tachi
+        given-names: Tomohiro
+      - family-names: Uehara
+        given-names: Ryuhei
+    journal: "Computational Geometry: Theory and Applications"
+    volume: 103
+    start: 101857
+    year: 2022
+    doi: 10.1016/j.comgeo.2021.101857
+  - type: article
+    title: "Ununfoldable polyhedra with convex faces"
+    authors:
+      - family-names: Bern
+        given-names: Marshall
+      - family-names: Demaine
+        given-names: "Erik D."
+      - family-names: Eppstein
+        given-names: David
+      - family-names: Kuo
+        given-names: Eric
+      - family-names: Mantler
+        given-names: Andrea
+      - family-names: Snoeyink
+        given-names: Jack
+    journal: "Computational Geometry: Theory and Applications"
+    volume: 24
+    issue: 2
+    start: 51
+    end: 62
+    year: 2003
+    doi: "10.1016/S0925-7721(02)00091-3"
