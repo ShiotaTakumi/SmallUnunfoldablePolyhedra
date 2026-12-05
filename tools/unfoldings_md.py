@@ -27,7 +27,8 @@ INDEX = """# Animations of the edge unfoldings
 This folder holds animations of all edge unfoldings of the four polyhedra, written by
 [`tools/unfoldings_svg.py`](../../tools/unfoldings_svg.py), and the pages that show them, written by
 [`tools/unfoldings_md.py`](../../tools/unfoldings_md.py) (`make figures` runs both). Do not edit them
-by hand.
+by hand. It also holds [`four_polyhedra.svg`](four_polyhedra.svg), the four polyhedra turning, written
+by [`tools/spin_svg.py`](../../tools/spin_svg.py).
 
 Each picture shows up to 45 edge unfoldings on a grid of 9 &times; 5 cells, read row by row in the
 order of `python3 check.py -v polyhedra/NAME.json`. In each cell the closed polyhedron opens into
