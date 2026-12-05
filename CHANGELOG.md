@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The four polyhedra turning about a vertical axis, at the top of the README (`docs/img/four_polyhedra.svg`,
+  made by `tools/spin_svg.py`), and the authors and the results at the top of the README.
+
 ## 1.0.0 (2026-12-05)
 
 - The four polyhedra Q, CF7, T7 and ON7, with integer coordinates (`polyhedra/`).

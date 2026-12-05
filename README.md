@@ -1,7 +1,17 @@
 # Small Ununfoldable Polyhedra
 
-Four small polyhedra all of whose edge unfoldings overlap, and a program that checks this from
-their integer coordinates, exactly, with nothing but Python.
+**Takumi Shiota** (University of Hyogo), **Tonan Kamata** and **Ryuhei Uehara** (Japan Advanced
+Institute of Science and Technology)
+
+![The polyhedra Q, CF7, T7 and ON7, each turning about a vertical axis](docs/img/four_polyhedra.svg)
+
+We give four small polyhedra all of whose edge unfoldings overlap, and a program that checks this
+from their integer coordinates, exactly, with nothing but Python. The smallest, **Q**, is a
+quadrangular pyramid with 5 vertices and 5 faces. It refutes the conjecture of Akitaya et al. that
+every polyhedron with fewer than 6 vertices or fewer than 6 faces has an edge unfolding without
+overlap, and it has the fewest possible vertices and the fewest possible faces. **CF7**, whose faces
+are all convex, and **T7**, whose faces are all triangles, have fewer vertices and fewer faces than
+the earlier examples of their kinds. **ON7** has only one vertex of negative curvature.
 
 | Polyhedron | Kind of faces | Vertices | Faces | Vertices of negative curvature | Edge unfoldings | Overlapping |
 |---|---|---:|---:|---:|---:|---:|
@@ -11,8 +21,7 @@ their integer coordinates, exactly, with nothing but Python.
 | **ON7** (one negative-curvature vertex, 7 vertices) | non-convex allowed | 7 | 8 | **1** | 585 | 585 |
 
 The coordinates are in [`polyhedra/`](polyhedra) and, as tables, in
-[docs/polyhedra.md](docs/polyhedra.md). Authors: Takumi Shiota (University of Hyogo), Tonan Kamata
-and Ryuhei Uehara (Japan Advanced Institute of Science and Technology).
+[docs/polyhedra.md](docs/polyhedra.md).
 
 ![The 45 edge unfoldings of Q, opening from the closed pyramid; the regions where two faces overlap turn red](docs/img/Q_unfoldings.svg)
 
@@ -118,7 +127,7 @@ The same with `make`:
 | `make check` | `python3 check.py --all` | 1 s |
 | `make test` | The tests in [`tests/`](tests) | 2.5 s |
 | `make docs` | Regenerates [docs/polyhedra.md](docs/polyhedra.md) from the data and the results of `check.py` | 1 s |
-| `make figures` | Regenerates the animations in `docs/img/`: the one of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings; then the pages that show them on GitHub ([docs/img/README.md](docs/img/README.md)) | 20 s |
+| `make figures` | Regenerates the pictures in `docs/img/`: the four polyhedra turning, the edge unfoldings of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings; then the pages that show them on GitHub ([docs/img/README.md](docs/img/README.md)) | 20 s |
 
 Measured on macOS 26.5 (arm64) with Python 3.12. `check.py --all` and the tests were also run with
 Python 3.9 and 3.15, with the same results.
@@ -193,10 +202,11 @@ Takumi Shiota takes full responsibility for the contents of this repository.
 | [`docs/verification.md`](docs/verification.md) | What each step checks, how, and what has to be trusted |
 | [`docs/format.md`](docs/format.md) | The input format, and the error messages |
 | [`tests/`](tests) | Tests of the checker |
-| [`docs/img/`](docs/img/README.md) | Animations of the edge unfoldings (generated): `Q_unfoldings.svg`, and `CF7_unfoldings/`, `T7_unfoldings/`, `ON7_unfoldings/` in pages of 45, each with a Markdown page to see it on GitHub |
+| [`docs/img/`](docs/img/README.md) | Animations (generated): `four_polyhedra.svg` at the top of this page; the edge unfoldings in `Q_unfoldings.svg`, and in `CF7_unfoldings/`, `T7_unfoldings/`, `ON7_unfoldings/` in pages of 45, each with a Markdown page to see it on GitHub |
 | [`docs/unfoldings.html`](docs/unfoldings.html) | The same pages, outside GitHub: open it in a browser and turn the pages with the arrow keys |
 | [`tools/polyhedra_md.py`](tools/polyhedra_md.py) | Writes `docs/polyhedra.md` |
-| [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py) | Writes the animations |
+| [`tools/spin_svg.py`](tools/spin_svg.py) | Writes the animation of the four polyhedra turning |
+| [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py) | Writes the animations of the edge unfoldings |
 | [`tools/unfoldings_md.py`](tools/unfoldings_md.py) | Writes the Markdown pages in `docs/img/` |
 | [`CHANGELOG.md`](CHANGELOG.md), [`PROVENANCE.md`](PROVENANCE.md) | Versions; where the files come from |
 

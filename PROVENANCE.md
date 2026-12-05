@@ -42,6 +42,8 @@ the public record starts with the first commit of this repository and its releas
   of a talk of the authors (41st meeting on the science, mathematics and education of origami,
   Japan Origami Academic Society, 2026-11-14); the colours are those of Mathematica's default
   lighting, tabulated with the Wolfram Language.
+- `tools/spin_svg.py` and the animation of the four polyhedra turning that it writes, with the same
+  colours; a turn takes 12 seconds, as for the polyhedron that turns in the same talk.
 
 ## Agreement with the earlier computations
 
