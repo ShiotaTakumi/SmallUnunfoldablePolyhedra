@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-05)
 
 - The four polyhedra turning about a vertical axis, at the top of the README (`docs/img/four_polyhedra.svg`,
   made by `tools/spin_svg.py`), and the authors and the results at the top of the README.
