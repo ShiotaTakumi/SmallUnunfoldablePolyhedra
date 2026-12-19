@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 (2026-12-19)
+
+- **`search/`**: the search that found the coordinates of Q, CF7, T7 and AT10 (Section 3 and
+  Algorithm 1 of the paper), as it was run, with its comments translated into English, and the
+  records of the runs that found them (`search/records/`). `make search` builds its evaluators (C++),
+  and `make records` checks the records: the last shapes of the recorded runs have all their edge
+  unfoldings overlapping, and the recorded integer coordinates are those of `polyhedra/`. It needs
+  NumPy and works in floating point; the proofs remain `check.py` and `counting/`.
+
 ## 1.2.0 (2026-12-19)
 
 - **AT10**, a polyhedron with 10 vertices and 16 faces, all acute triangles, all of whose edge
