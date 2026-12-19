@@ -1,6 +1,7 @@
 # check.py, the tests and the tools need only Python 3.8 or later (standard library). The counting
 # of Section 4 of the paper (counting/, `make zdd` and `make table`) also needs mpmath, git, CMake and a
-# C++17 compiler. See README.md and counting/README.md.
+# C++17 compiler, and the search of Section 3 (search/, `make search` and `make records`) NumPy and a
+# C++17 compiler. See README.md, counting/README.md and search/README.md.
 PYTHON ?= python3
 
 # The ZDD program spanning_tree_zdd of CountingNonoverlappingUnfoldings (Shiota et al., CCCG 2025),
@@ -9,7 +10,7 @@ CNU_URL = https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings.git
 CNU_COMMIT = ec7ec96d0f656bac42d078d75818e2421b4c4c25
 ZDD_DIR = counting/build
 
-.PHONY: all check test docs figures zdd table clean distclean
+.PHONY: all check test docs figures zdd table search records clean distclean
 
 all: check test
 
@@ -52,9 +53,18 @@ $(ZDD_DIR)/spanning_tree_zdd:
 table: zdd
 	$(PYTHON) counting/count.py --all
 
+# Build the evaluators of the search (search/cpp/build/).
+search:
+	$(MAKE) -C search/cpp
+
+# Check the records of the search that found the polyhedra (search/records/).
+records: search
+	$(PYTHON) search/python/negcurv/check_records.py
+
 clean:
 	rm -rf __pycache__ tests/__pycache__ tools/__pycache__ counting/__pycache__ counting/rotational/__pycache__ counting/out
 
-# Also remove the fetched and built ZDD program.
+# Also remove the fetched and built ZDD program and the built evaluators of the search.
 distclean: clean
 	rm -rf $(ZDD_DIR)
+	$(MAKE) -C search/cpp clean

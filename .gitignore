@@ -5,3 +5,6 @@ __pycache__/
 # made by make zdd and counting/count.py
 counting/build/
 counting/out/
+# made by make search and the search programs
+search/cpp/build/
+search/runs/
