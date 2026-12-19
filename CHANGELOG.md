@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.0 (2026-12-19)
+
+- **AT10**, a polyhedron with 10 vertices and 16 faces, all acute triangles, all of whose edge
+  unfoldings overlap (`polyhedra/AT10.json`). `check.py --all` checks it too (its 131,976 edge
+  unfoldings take about three and a half minutes).
+- **New coordinates of CF7 and T7**: those of the paper. The graphs, the vertex names and the
+  vertices of negative curvature are the same; the coordinates of version 1.1.0, whose edge
+  unfoldings also all overlap, are replaced.
+- **`counting/`**: counts the edge unfoldings without overlap by rotational unfolding with exact
+  arithmetic and a ZDD, the method of Shiota et al. (CCCG 2025), and reproduces Table 3 of the paper
+  (`make zdd`, then `make table`). It needs mpmath, and fetches the ZDD program of
+  CountingNonoverlappingUnfoldings at a fixed commit.
+- The tests cover AT10 (without its edge unfoldings, and checking that every face angle is acute).
+- Pictures: `docs/img/five_polyhedra.svg` (with AT10) replaces `docs/img/four_polyhedra.svg`, and the
+  animations of the edge unfoldings of CF7 and T7 are redrawn for the new coordinates. AT10 has no
+  animation of its edge unfoldings (too many).
+
 ## 1.1.0 (2026-12-05)
 
 - The four polyhedra turning about a vertical axis, at the top of the README (`docs/img/four_polyhedra.svg`,
