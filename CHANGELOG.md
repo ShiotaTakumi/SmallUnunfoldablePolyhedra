@@ -3,8 +3,10 @@
 ## 1.3.0 (2026-12-19)
 
 - **`search/`**: the search that found the coordinates of Q, CF7, T7 and AT10 (Section 3 and
-  Algorithm 1 of the paper), as it was run, with its comments translated into English, and the
-  records of the runs that found them (`search/records/`). `make search` builds its evaluators (C++),
+  Algorithm 1 of the paper), as it was run, with its comments translated into English, and records
+  of its runs (`search/records/`): the run that gave Q, a run for each of CF7, T7 and AT10 that
+  reached a shape all of whose edge unfoldings overlap, and the integer coordinates of CF7, T7 and
+  AT10 with the ids of the runs they were rounded from. `make search` builds its evaluators (C++),
   and `make records` checks the records: the last shapes of the recorded runs have all their edge
   unfoldings overlapping, and the recorded integer coordinates are those of `polyhedra/`. It needs
   NumPy and works in floating point; the proofs remain `check.py` and `counting/`.

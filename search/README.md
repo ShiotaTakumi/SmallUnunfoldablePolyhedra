@@ -1,9 +1,9 @@
 # The search that found the polyhedra
 
 This folder holds the program with which the coordinates of Q, CF7, T7 and AT10 were found
-(Section 3 and Algorithm 1 of the [paper](../README.md#paper)), and the records of the runs that
-found them. It is the program as it was run, with its comments translated into English; the parts
-of the working repository that it does not use were left out.
+(Section 3 and Algorithm 1 of the [paper](../README.md#paper)), and records of its runs (see
+[The records](#the-records)). It is the program as it was run, with its comments translated into
+English; the parts of the working repository that it does not use were left out.
 
 Everything here is in floating point and proves nothing. A shape found here is rounded to integer
 coordinates, and those are proved by [`check.py`](../check.py) and [`counting/`](../counting/README.md).
