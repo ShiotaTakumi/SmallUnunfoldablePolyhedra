@@ -2,7 +2,7 @@
 """Write an animated SVG of all edge unfoldings of a polyhedron (docs/img/Q_unfoldings.svg).
 
 Usage: python3 tools/unfoldings_svg.py [polyhedra/Q.json] [--cols 9 --rows 5] [-o OUT]
-       (or `make figures`, for Q, CF7, T7 and ON7)
+       (or `make figures`, for Q, CF7 and T7)
 
 The picture is an illustration, computed in floating point; the proof that every unfolding overlaps
 is check.py. One cell for each spanning tree of the dual graph, in the order of `check.py -v`. In
@@ -30,7 +30,6 @@ CLOSED_VIEWS = {
     "CF7": (4988 / 10000, -8639 / 10000, -698 / 10000),
     "T7": (-3542 / 10000, -9152 / 10000, 1923 / 10000),
     "AT10": (-2366 / 10000, -9491 / 10000, -2079 / 10000),
-    "ON7": (-2261 / 10000, 4289 / 10000, 4373 / 5000),
 }
 FILL = 0.92                  # the drawing fills this fraction of its cell
 LAST = 0.9                   # the order in which faces are drawn is frozen after this much of the opening

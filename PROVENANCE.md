@@ -1,6 +1,6 @@
 # Provenance
 
-The five polyhedra were found and checked in a private working repository of the authors. Their
+The polyhedra were found and checked in a private working repository of the authors. Their
 coordinates, the exact part of the program in [`counting/`](counting), and the search with its
 records in [`search/`](search) were copied from there; everything else in this repository was
 written for its releases.
@@ -93,6 +93,8 @@ Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and 
   `new/AT10_round.json` and `new/AT10_round.log`. `graphs.json` was written from the files the search
   read. The raw logs of the runs (`runs/negcurv/` of the working repository) are not copied.
 - `search/python/negcurv/check_records.py` and `search/README.md` were written for this release.
+- ON7 (`polyhedra/ON7.json` and the animations of its edge unfoldings) was removed in version 1.3.0.
+  What this file says about ON7 concerns versions 1.0.0 to 1.2.0.
 
 ## Agreement with the earlier computations
 
@@ -114,9 +116,9 @@ with it, is the independent check.
 
 ## What was left out
 
-- The raw logs of the search, and the experiments that did not lead to the five polyhedra.
+- The raw logs of the search, and the experiments that did not lead to the polyhedra.
 - Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding (in
-  about two seconds for Q, CF7, T7 and ON7, and three and a half minutes for AT10), so nothing needs
+  about two seconds for Q, CF7 and T7, and three and a half minutes for AT10), so nothing needs
   to be stored.
 - The manuscript of the paper, and the proofs that can be followed by hand. They will appear with
   the paper.

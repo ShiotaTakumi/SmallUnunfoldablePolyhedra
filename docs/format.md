@@ -1,6 +1,6 @@
 # The input format
 
-`check.py` reads a polyhedron from a JSON file. The five files in [`polyhedra/`](../polyhedra)
+`check.py` reads a polyhedron from a JSON file. The four files in [`polyhedra/`](../polyhedra)
 are examples.
 
 ## A minimal file
@@ -42,7 +42,7 @@ Coordinates must be exact. Each one is either
 
 Floating-point numbers (`0.5`) are rejected, because the checks of steps 1 to 3 are exact: a
 coordinate written as `0.1` is not the number 1/10 in binary floating point. Write `"1/10"` instead.
-All five polyhedra in this repository have integer coordinates.
+All four polyhedra in this repository have integer coordinates.
 
 ## Faces
 

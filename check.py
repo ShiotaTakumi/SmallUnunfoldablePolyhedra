@@ -2,7 +2,7 @@
 """Check that a polyhedron is a topologically convex polyhedron all of whose edge unfoldings overlap.
 
 Usage:
-    python3 check.py --all                      # the five polyhedra in polyhedra/
+    python3 check.py --all                      # the four polyhedra in polyhedra/
     python3 check.py polyhedra/Q.json           # one or more files
     python3 check.py -v polyhedra/Q.json        # also one line per edge unfolding
 
@@ -35,7 +35,7 @@ import sys
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXAMPLES = ["Q", "CF7", "T7", "AT10", "ON7"]
+EXAMPLES = ["Q", "CF7", "T7", "AT10"]
 
 
 class CheckFailed(Exception):
@@ -803,7 +803,7 @@ def report(P, verbose=False, out=print):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("files", nargs="*", help="JSON files (see docs/format.md)")
-    ap.add_argument("--all", action="store_true", help="check the five polyhedra in polyhedra/")
+    ap.add_argument("--all", action="store_true", help="check the four polyhedra in polyhedra/")
     ap.add_argument("-v", "--verbose", action="store_true", help="one line per edge unfolding")
     args = ap.parse_args(argv)
     files = list(args.files)

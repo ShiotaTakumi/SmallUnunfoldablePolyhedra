@@ -38,7 +38,6 @@ class ThePolyhedra(unittest.TestCase):
         "Q": (5, 8, 5, 45, ["d", "p"]),
         "CF7": (7, 13, 8, 585, ["d", "f", "g"]),
         "T7": (7, 15, 10, 1488, ["a", "f", "g"]),
-        "ON7": (7, 13, 8, 585, ["d"]),
     }
 
     def test_every_edge_unfolding_overlaps(self):
@@ -73,8 +72,7 @@ class ThePolyhedra(unittest.TestCase):
                 self.assertGreater(C.vdot(C.vsub(a, b), C.vsub(c, b)), 0)
 
     def test_face_kinds(self):
-        kinds = {"Q": (False, False), "CF7": (True, False), "T7": (True, True), "AT10": (True, True),
-                 "ON7": (False, False)}
+        kinds = {"Q": (False, False), "CF7": (True, False), "T7": (True, True), "AT10": (True, True)}
         for name, (all_convex, all_triangles) in kinds.items():
             with self.subTest(name=name):
                 P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", name + ".json"))

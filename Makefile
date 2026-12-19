@@ -14,11 +14,11 @@ ZDD_DIR = counting/build
 
 all: check test
 
-# Check the five polyhedra: exit status 0 if every edge unfolding of each of them overlaps (AT10 takes minutes).
+# Check the four polyhedra: exit status 0 if every edge unfolding of each of them overlaps (AT10 takes minutes).
 check:
 	$(PYTHON) check.py --all
 
-# The tests: the five polyhedra (AT10 without its edge unfoldings), polyhedra that do unfold, invalid inputs,
+# The tests: the four polyhedra (AT10 without its edge unfoldings), polyhedra that do unfold, invalid inputs,
 # the arithmetic.
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -27,14 +27,14 @@ test:
 docs:
 	$(PYTHON) tools/polyhedra_md.py > docs/polyhedra.md
 
-# Regenerate the pictures: docs/img/five_polyhedra.svg (the five polyhedra turning, at the top of
+# Regenerate the pictures: docs/img/polyhedra_turning.svg (the four polyhedra turning, at the top of
 # README.md); the animations of the edge unfoldings: docs/img/Q_unfoldings.svg (shown in README.md),
-# and pages of 45 for CF7, T7 and ON7 in docs/img/<name>_unfoldings/ (AT10 has too many edge
+# and pages of 45 for CF7 and T7 in docs/img/<name>_unfoldings/ (AT10 has too many edge
 # unfoldings to animate); then the Markdown pages that show
 # them on GitHub (docs/img/README.md and one page for each SVG). docs/unfoldings.html shows the same.
 figures:
 	$(PYTHON) tools/spin_svg.py
-	for p in Q CF7 T7 ON7; do $(PYTHON) tools/unfoldings_svg.py polyhedra/$$p.json || exit 1; done
+	for p in Q CF7 T7; do $(PYTHON) tools/unfoldings_svg.py polyhedra/$$p.json || exit 1; done
 	$(PYTHON) tools/unfoldings_md.py
 
 # Fetch and build the ZDD program (counting/build/spanning_tree_zdd).

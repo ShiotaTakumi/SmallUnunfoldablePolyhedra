@@ -8,6 +8,9 @@
   and `make records` checks the records: the last shapes of the recorded runs have all their edge
   unfoldings overlapping, and the recorded integer coordinates are those of `polyhedra/`. It needs
   NumPy and works in floating point; the proofs remain `check.py` and `counting/`.
+- **ON7 is removed** (`polyhedra/ON7.json`, the animations of its edge unfoldings, and its parts of
+  the tests and the documents); it is in versions 1.0.0 to 1.2.0. The picture of the polyhedra
+  turning is now `docs/img/polyhedra_turning.svg` (Q, CF7, T7 and AT10).
 
 ## 1.2.0 (2026-12-19)
 
