@@ -1,0 +1,5 @@
+{
+ "note": "Shapes from run.py that reached J = 0, rounded to small integers. That all edge unfoldings overlap was checked here in floating point only; the exact check is check.py. The order of the vertices and the faces are those of polyhedra/<name>.json. Made by python/negcurv/round_small.py (T7) and round_cf7.py (CF7).",
+ "T7": {"from_run": [2076202, 8], "max_abs": 6, "vertices": [[0, -1, 1], [-2, -2, 2], [5, 0, -2], [-2, 5, -6], [0, -4, 6], [0, 1, -1], [-1, 0, 0]]},
+ "CF7": {"from_run": [2010701, 16], "max_abs": 6, "vertices": [[4, -3, 0], [2, -4, -3], [-3, 6, 2], [-1, 1, 0], [-3, -1, 0], [0, -1, -1], [0, 1, 0]]}
+}
