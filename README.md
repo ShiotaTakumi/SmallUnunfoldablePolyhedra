@@ -3,25 +3,30 @@
 **Takumi Shiota** (University of Hyogo), **Tonan Kamata** and **Ryuhei Uehara** (Japan Advanced
 Institute of Science and Technology)
 
-![The polyhedra Q, CF7, T7 and ON7, each turning about a vertical axis](docs/img/four_polyhedra.svg)
+![The polyhedra Q, CF7, T7, AT10 and ON7, each turning about a vertical axis](docs/img/five_polyhedra.svg)
 
-We give four small polyhedra all of whose edge unfoldings overlap, and a program that checks this
+We give five small polyhedra all of whose edge unfoldings overlap, and a program that checks this
 from their integer coordinates, exactly, with nothing but Python. The smallest, **Q**, is a
 quadrangular pyramid with 5 vertices and 5 faces. It refutes the conjecture of Akitaya et al. that
 every polyhedron with fewer than 6 vertices or fewer than 6 faces has an edge unfolding without
 overlap, and it has the fewest possible vertices and the fewest possible faces. **CF7**, whose faces
-are all convex, and **T7**, whose faces are all triangles, have fewer vertices and fewer faces than
-the earlier examples of their kinds. **ON7** has only one vertex of negative curvature.
+are all convex, **T7**, whose faces are all triangles, and **AT10**, whose faces are all acute
+triangles, have fewer vertices and fewer faces than the earlier examples of their kinds. **ON7** has
+only one vertex of negative curvature. A second program, in [`counting/`](counting), counts the edge
+unfoldings without overlap by rotational unfolding and a ZDD, as in Section 4 of our
+[paper](#paper) (Table 3).
 
 | Polyhedron | Kind of faces | Vertices | Faces | Vertices of negative curvature | Edge unfoldings | Overlapping |
 |---|---|---:|---:|---:|---:|---:|
 | **Q** (quadrangular pyramid) | non-convex allowed | **5** | **5** | 2 | 45 | 45 |
 | **CF7** (convex faces, 7 vertices) | all convex | **7** | **8** | 3 | 585 | 585 |
 | **T7** (triangles, 7 vertices) | all triangles | **7** | **10** | 3 | 1,488 | 1,488 |
+| **AT10** (acute triangles, 10 vertices) | all acute triangles | **10** | **16** | 6 | 131,976 | 131,976 |
 | **ON7** (one negative-curvature vertex, 7 vertices) | non-convex allowed | 7 | 8 | **1** | 585 | 585 |
 
 The coordinates are in [`polyhedra/`](polyhedra) and, as tables, in
-[docs/polyhedra.md](docs/polyhedra.md).
+[docs/polyhedra.md](docs/polyhedra.md). Version 1.2.0 replaced the coordinates of CF7 and T7 by those
+of the paper; the earlier ones, whose edge unfoldings also all overlap, are in version 1.1.0.
 
 ![The 45 edge unfoldings of Q, opening from the closed pyramid; the regions where two faces overlap turn red](docs/img/Q_unfoldings.svg)
 
@@ -30,8 +35,8 @@ from the closed pyramid, and the regions where two faces overlap turn red. The p
 floating point by [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py); the proof that every
 unfolding overlaps is `check.py`.*
 
-**The animations of all edge unfoldings of the four polyhedra, 45 to a page:
-[docs/img/README.md](docs/img/README.md).**
+**The animations of all edge unfoldings of Q, CF7, T7 and ON7, 45 to a page:
+[docs/img/README.md](docs/img/README.md).** (AT10 has 131,976 edge unfoldings, too many to animate.)
 
 ## Background
 
@@ -52,8 +57,9 @@ smaller and smaller ones have been found:
 | convex | **CF7 (here)** | **7** | **8** |
 | triangles | Bern et al. [BDE+03] | 20 | 36 |
 | triangles | Lubiw and Lucier [LL05, Luc06] | 10 | 16 |
-| acute triangles | Demaine et al. [DDE20] | 20 | 36 |
 | triangles | **T7 (here)** | **7** | **10** |
+| acute triangles | Demaine et al. [DDE20] | 20 | 36 |
+| acute triangles | **AT10 (here)** | **10** | **16** |
 | non-convex allowed | Akitaya et al. [ADE+22] | 7 | 6 |
 | non-convex allowed | Akitaya et al. [ADE+22] | 6 | 7 |
 | non-convex allowed | **Q (here)** | **5** | **5** |
@@ -71,11 +77,13 @@ smaller and smaller ones have been found:
   polyhedron of Lubiw and Lucier.
 - **T7** has only triangular faces, and 7 vertices and 10 faces: 3 vertices and 6 faces fewer than
   the polyhedron of Lubiw and Lucier.
+- **AT10** has only acute triangular faces (every face angle is less than 90°), and 10 vertices and
+  16 faces: 10 vertices and 20 faces fewer than the polyhedron of Demaine et al.
 - **ON7** has only one vertex of negative curvature (a vertex where the face angles sum to more
-  than 360°); in the earlier examples above, as we reconstructed them, at least two vertices have
-  negative curvature. We do not know whether one is the fewest possible. A polyhedron with no
-  vertex of negative curvature need not be convex, but all convex polyhedra are among them, so the
-  question for zero includes Dürer's problem.
+  than 360°); in the earlier non-convex examples above, as we reconstructed them, at least two
+  vertices have negative curvature. Zero is possible: since November 2026, convex polyhedra all of
+  whose edge unfoldings overlap are known [Bar26, SK26], and a convex polyhedron has no vertex of
+  negative curvature.
 
 The repository is called *Small*, not *Smallest*: only Q is known to be the smallest of its kind.
 
@@ -95,8 +103,9 @@ cd SmallUnunfoldablePolyhedra
 python3 check.py --all
 ```
 
-The four polyhedra take about one second together. The exit status is 0 when every polyhedron
-passes every check. The output for Q:
+Q, CF7, T7 and ON7 take about two seconds together; AT10, with 131,976 edge unfoldings, takes about
+three and a half minutes. The exit status is 0 when every polyhedron passes every check. The output
+for Q:
 
 ```text
 Q  (polyhedra/Q.json)
@@ -124,13 +133,15 @@ The same with `make`:
 
 | Command | What it does | Time here |
 |---|---|---|
-| `make check` | `python3 check.py --all` | 1 s |
-| `make test` | The tests in [`tests/`](tests) | 2.5 s |
-| `make docs` | Regenerates [docs/polyhedra.md](docs/polyhedra.md) from the data and the results of `check.py` | 1 s |
-| `make figures` | Regenerates the pictures in `docs/img/`: the four polyhedra turning, the edge unfoldings of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings; then the pages that show them on GitHub ([docs/img/README.md](docs/img/README.md)) | 20 s |
+| `make check` | `python3 check.py --all` | 3.5 min |
+| `make test` | The tests in [`tests/`](tests) | 1.5 s |
+| `make docs` | Regenerates [docs/polyhedra.md](docs/polyhedra.md) from the data and the results of `check.py` | 2 min |
+| `make figures` | Regenerates the pictures in `docs/img/`: the five polyhedra turning, the edge unfoldings of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings; then the pages that show them on GitHub ([docs/img/README.md](docs/img/README.md)) | 22 s |
+| `make zdd` | Fetches and builds the ZDD program for `counting/` (needs git, CMake and a C++17 compiler; see [counting/README.md](counting/README.md)) | 30 s |
+| `make table` | Table 3 of the paper: `python3 counting/count.py --all` (needs mpmath) | 1.5 min |
 
-Measured on macOS 26.5 (arm64) with Python 3.12. `check.py --all` and the tests were also run with
-Python 3.9 and 3.15, with the same results.
+Measured on macOS 27.2 (Apple M3) with Python 3.12. The tests and `check.py` for Q, CF7, T7 and ON7
+were also run with Python 3.9, with the same results.
 
 ## What `check.py` checks
 
@@ -154,8 +165,30 @@ For each polyhedron, in this order (details in [docs/verification.md](docs/verif
    that lies strictly inside two different faces. Floating point is used only to look for candidate
    points; it decides nothing.
 
-No certificates are stored: with 45 to 1,488 edge unfoldings, it is simpler to check all of them
+No certificates are stored: with 45 to 131,976 edge unfoldings, it is simpler to check all of them
 again each time.
+
+## Counting the edge unfoldings without overlap
+
+[`counting/`](counting) reproduces Table 3 of the paper by the method of Section 2.3 there
+(Shiota et al., CCCG 2025): rotational unfolding, with exact arithmetic, finds every path partial
+unfolding whose two end faces overlap (the MOPUs), and a ZDD counts the edge unfoldings that contain
+none of them. It shares no code with `check.py`.
+
+```bash
+make table
+```
+
+```text
+Polyhedron    Edge unfoldings   MOPUs  Without overlap
+Q                          45      45                0
+CF7                       585     259                0
+T7                      1,488     477                0
+AT10                  131,976   4,601                0
+```
+
+It needs mpmath, and `make zdd` fetches and builds the ZDD program of CountingNonoverlappingUnfoldings
+at a fixed commit. Details: [counting/README.md](counting/README.md).
 
 ## Checking another polyhedron
 
@@ -174,22 +207,34 @@ not prove that they are free of overlap: the program proves overlap, never its a
 
 - Everything that `check.py` reports as PASS is exact: steps 1 to 3 use rational arithmetic, and
   steps 4 and 5 use interval arithmetic that rounds outward.
-- The results of `check.py` agree with earlier computations made with other programs in our
-  working repository (see [PROVENANCE.md](PROVENANCE.md)), and the tests in [`tests/`](tests)
-  include polyhedra that do have edge unfoldings without overlap.
-- Proofs of the four results that can be followed by hand, and how the polyhedra were found, will
-  be in the paper (in preparation). They are not in this repository.
+- The results of `check.py` agree with those of [`counting/`](counting), which shares no code with
+  it, and with earlier computations made with other programs in our working repository (see
+  [PROVENANCE.md](PROVENANCE.md)). The tests in [`tests/`](tests) include polyhedra that do have edge
+  unfoldings without overlap.
+- How the polyhedra were found (Section 3 of the paper), and proofs that can be followed by hand,
+  are not in this repository yet. The program of the search will be added in a later version.
+
+## Paper
+
+T. Kamata, T. Shiota, and R. Uehara. The minimum numbers of vertices and faces of polyhedra all of
+whose edge unfoldings overlap (in Japanese). IPSJ SIG Technical Report, Algorithms (AL211), 2026, to
+appear.
+
+"The paper" on this page and in [`counting/`](counting/README.md) means this paper. Its Table 2 lists
+the coordinates of Q, CF7, T7 and AT10, and its Table 3 the numbers that `make table` prints.
 
 ## Talk
 
-The four polyhedra were presented at the 41st meeting on the science, mathematics and education of
-origami (Japan Origami Academic Society, University of Tsukuba, 14 November 2026):
+Q, CF7, T7 and ON7 (with the earlier coordinates of CF7 and T7) were presented at the 41st meeting
+on the science, mathematics and education of origami (Japan Origami Academic Society, University of
+Tsukuba, 14 November 2026):
 [slides (in Japanese)](https://shiotatakumi.github.io/MyPage/contents/261114-Ununfoldable-JOSME-41/).
 
 ## Use of AI
 
-The program, the tests, the tools, the figures and the documents of this repository were written
-with the help of an AI assistant (Claude Opus 5.5, Anthropic). The authors checked all of them.
+The programs, the tests, the tools, the figures and the documents of this repository were written
+with the help of AI assistants (Claude Opus 5.5 and Claude Fable 5.2, Anthropic). The authors checked
+all of them.
 Takumi Shiota takes full responsibility for the contents of this repository.
 
 ## Layout
@@ -197,15 +242,16 @@ Takumi Shiota takes full responsibility for the contents of this repository.
 | Path | Contents |
 |---|---|
 | [`check.py`](check.py) | The checker (one file, standard library only) |
-| [`polyhedra/`](polyhedra) | The four polyhedra: `Q.json`, `CF7.json`, `T7.json`, `ON7.json` |
-| [`docs/polyhedra.md`](docs/polyhedra.md) | Coordinates, faces and angle sums of the four polyhedra (generated) |
+| [`polyhedra/`](polyhedra) | The five polyhedra: `Q.json`, `CF7.json`, `T7.json`, `AT10.json`, `ON7.json` |
+| [`counting/`](counting/README.md) | Counting the edge unfoldings without overlap by rotational unfolding and a ZDD (Table 3 of the paper) |
+| [`docs/polyhedra.md`](docs/polyhedra.md) | Coordinates, faces and angle sums of the five polyhedra (generated) |
 | [`docs/verification.md`](docs/verification.md) | What each step checks, how, and what has to be trusted |
 | [`docs/format.md`](docs/format.md) | The input format, and the error messages |
 | [`tests/`](tests) | Tests of the checker |
-| [`docs/img/`](docs/img/README.md) | Animations (generated): `four_polyhedra.svg` at the top of this page; the edge unfoldings in `Q_unfoldings.svg`, and in `CF7_unfoldings/`, `T7_unfoldings/`, `ON7_unfoldings/` in pages of 45, each with a Markdown page to see it on GitHub |
+| [`docs/img/`](docs/img/README.md) | Animations (generated): `five_polyhedra.svg` at the top of this page; the edge unfoldings in `Q_unfoldings.svg`, and in `CF7_unfoldings/`, `T7_unfoldings/`, `ON7_unfoldings/` in pages of 45, each with a Markdown page to see it on GitHub |
 | [`docs/unfoldings.html`](docs/unfoldings.html) | The same pages, outside GitHub: open it in a browser and turn the pages with the arrow keys |
 | [`tools/polyhedra_md.py`](tools/polyhedra_md.py) | Writes `docs/polyhedra.md` |
-| [`tools/spin_svg.py`](tools/spin_svg.py) | Writes the animation of the four polyhedra turning |
+| [`tools/spin_svg.py`](tools/spin_svg.py) | Writes the animation of the five polyhedra turning |
 | [`tools/unfoldings_svg.py`](tools/unfoldings_svg.py) | Writes the animations of the edge unfoldings |
 | [`tools/unfoldings_md.py`](tools/unfoldings_md.py) | Writes the Markdown pages in `docs/img/` |
 | [`CHANGELOG.md`](CHANGELOG.md), [`PROVENANCE.md`](PROVENANCE.md) | Versions; where the files come from |
@@ -224,6 +270,8 @@ Takumi Shiota takes full responsibility for the contents of this repository.
 - [ADE+22] H. A. Akitaya, E. D. Demaine, D. Eppstein, T. Tachi, and R. Uehara. Ununfoldable
   polyhedra with 6 vertices or 6 faces. *Computational Geometry: Theory and Applications* 103:101857,
   2022. <https://doi.org/10.1016/j.comgeo.2021.101857>
+- [Bar26] R. D. Barish. Durer-Counterexample-Lean4: convex polyhedra with no edge unfolding. Lean 4
+  formalization, released 27 November 2026. <https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4>
 - [BDE+03] M. Bern, E. D. Demaine, D. Eppstein, E. Kuo, A. Mantler, and J. Snoeyink. Ununfoldable
   polyhedra with convex faces. *Computational Geometry: Theory and Applications* 24(2):51–62, 2003.
   <https://doi.org/10.1016/S0925-7721(02)00091-3>
@@ -238,3 +286,7 @@ Takumi Shiota takes full responsibility for the contents of this repository.
   Fall Workshop on Computational Geometry and Visualization, 2005.
 - [Luc06] B. Lucier. *Unfolding and Reconstructing Polyhedra*. Master's thesis, University of
   Waterloo, 2006.
+- [SK26] T. Shiota and T. Kamata. Convex Ununfoldable Polyhedra: a proof that a convex polyhedron with
+  70 vertices and 88 faces has no net, and proof drafts for Barish's counterexample to Dürer's
+  conjecture (checked without Lean) and for 168-, 141-, 132-, 118-, 101-, 100- and 70-vertex solids.
+  Version 1.0.0, Zenodo, 2026. <https://doi.org/10.5281/zenodo.25008386>

@@ -36,9 +36,10 @@ step, what is exact and what is not, and what one has to trust.
   use `math.isqrt`. Arctangent uses three halvings of the argument,
   arctan x = 2 arctan(x / (1 + √(1 + x²))), and then the alternating series, with the first
   omitted term added to both ends as a bound on the remainder. π comes from Machin's formula,
-  π = 16 arctan(1/5) − 4 arctan(1/239), computed the same way. For the four polyhedra, the angle
-  sums are known to within 10^-43 and the coordinates of the unfolded vertices to within 2 × 10^-42
-  (`check.py` prints the widest of the latter as `widest interval`).
+  π = 16 arctan(1/5) − 4 arctan(1/239), computed the same way. For the five polyhedra, the angle
+  sums are known to within 10^-43 and the coordinates of the unfolded vertices to within 10^-36
+  (`check.py` prints the widest of the latter as `widest interval`: from 6.6 × 10^-45 for Q to
+  5.7 × 10^-37 for AT10).
 - **Floating point** is used only to look for candidate points of overlap in step 5. It never
   decides anything: every candidate is checked again with intervals, and a candidate that fails is
   simply not used.
@@ -77,7 +78,7 @@ and 3 show that the surface really is a polyhedron).
   intersection of the two triangles is computed: both lie on the line where the two planes meet, so
   the intersection is the overlap of two segments on that line. It must lie in an edge or a vertex
   that the two faces share. Faces in parallel planes cannot meet. Two faces in one plane are
-  rejected as a case the program does not handle (it does not occur in the four polyhedra).
+  rejected as a case the program does not handle (it does not occur in the five polyhedra).
 
 After steps 1 to 3, the faces form a sphere embedded in space: a polyhedron, and a topologically
 convex one.
@@ -90,7 +91,7 @@ angle θ in (0, 2π) has cos θ = c / (|u||w|) and sin θ = s / (|u||w||n|). The
 whether θ is below or above π, the sign of c whether it is below or above π/2, and
 |tan θ| = |s| / (|c||n|) is computed with intervals and passed to one arctangent. The sum at each vertex is compared with 2π, and the vertex is reported as having
 positive or negative curvature, or as `undecided` if the interval contains 2π (this does not happen
-for the four polyhedra).
+for the five polyhedra).
 
 **Note on forests.** Some definitions of edge unfolding allow cutting along any set of edges that
 leaves the surface in one piece that can be laid flat, not only along a spanning tree. Such a set is
@@ -98,7 +99,7 @@ a forest, since a cycle of cuts would cut the sphere in two. A vertex that is no
 curvature 0, and around each tree of the forest the curvatures of its vertices must sum to a
 multiple of 2π, or the surface could not close up in the plane around the hole left by that tree.
 `check.py` checks with intervals that no nonempty proper set of vertices has curvatures summing to a
-multiple of 2π (the sum over all vertices is 4π). If that holds, as it does for the four polyhedra,
+multiple of 2π (the sum over all vertices is 4π). If that holds, as it does for the five polyhedra,
 every such forest is a spanning tree, so the result of step 5 holds under either definition. This is
 reported as a note; it is not one of the checks.
 
@@ -144,8 +145,9 @@ coordinates as above).
 
 The tests (`make test`, [`tests/test_check.py`](../tests/test_check.py)) check that
 
-- the four polyhedra give the expected numbers of vertices, edges, faces, spanning trees and
-  vertices of negative curvature, and every unfolding overlaps;
+- the five polyhedra give the expected numbers of vertices, edges, faces, spanning trees and
+  vertices of negative curvature, and every unfolding overlaps (for AT10 the tests stop before the
+  edge unfoldings, which `make check` checks, and check instead that every face angle is acute);
 - polyhedra that do have edge unfoldings without overlap are not reported as overlapping: the
   tetrahedron, the cube and the octahedron (0 of 16, 384 and 384), and Q with its apex raised from
   height 1 to height 3 (some but not all of its 45 unfoldings);

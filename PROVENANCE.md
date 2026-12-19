@@ -1,14 +1,32 @@
 # Provenance
 
-The four polyhedra were found and checked in a private working repository of the authors. Their
-coordinates were copied from there; everything else in this repository was written for this
-release.
+The five polyhedra were found and checked in a private working repository of the authors. Their
+coordinates, and the exact part of the program in [`counting/`](counting), were copied from there;
+everything else in this repository was written for its releases.
 
 ## Source of the coordinates
 
-Private repository `UnunfoldablePolyhedra`, commit `fa7e7e8b2c5f780e995118b08f5c75a13248f211`
-(2026-11-29 20:37 +0900). The commit dates of a private repository cannot be checked from outside;
-the public record starts with the first commit of this repository and its releases.
+Private repository `UnunfoldablePolyhedra`. The commit dates of a private repository cannot be
+checked from outside; the public record starts with the first commit of this repository and its
+releases.
+
+Version 1.2.0 (CF7, T7 and AT10), commit `2b7bd1abe7619818fed93d21e0dacecda38a0f06` (2026-12-19; the
+three source files were last changed in commit `a47542fc6792540725f8bf794f72672bb9cd23aa`,
+2026-12-18 09:32 +0900):
+
+| Here | Taken from | SHA-256 of the source file |
+|---|---|---|
+| `polyhedra/CF7.json` | `results/negcurv/new/CF7.json` | `afeb71884d9667ea37b661a29bcdce50d2581c189b4db5a579c78fa9330930b0` |
+| `polyhedra/T7.json` | `results/negcurv/new/T7.json` | `684d09c557712df3b77392422b80809ee2a10c03d029c37a387b08969c9f94c5` |
+| `polyhedra/AT10.json` | `results/negcurv/new/AT10.json` | `bb28c9fb36c2b0e3e8211ce1dbe7de49d8c98b46f62e904c84271e29d1a7dfa8` |
+
+These are the coordinates of the paper. The vertices are the same integers in the same order, and
+the faces the same lists; only the keys `name` and `description` were rewritten. CF7 and T7 have the
+same graphs, the same vertex names and the same vertices of negative curvature as in version 1.1.0,
+but other coordinates.
+
+Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and T7), commit
+`fa7e7e8b2c5f780e995118b08f5c75a13248f211` (2026-11-29 20:37 +0900):
 
 | Here | Taken from | SHA-256 of the source file |
 |---|---|---|
@@ -17,7 +35,7 @@ the public record starts with the first commit of this repository and its releas
 | `polyhedra/T7.json` | `examples/T7_integer.json` | `841499290bee0a8d0f8be2503eecdefc0158cff7462e1b9b6d819300853accd2` |
 | `polyhedra/ON7.json` | `results/one_concave_polish/oc7_int4.json` | `8088b6445d30e705c77e9ac005d5bdeb4f05e0740768ce0db3ca15df81530800` |
 
-## What was changed
+## What was changed in version 1.0.0
 
 - **Coordinates: none.** The vertices are the same integers in the same order.
 - **Format.** The files were rewritten in the format of [docs/format.md](docs/format.md): the keys
@@ -42,26 +60,46 @@ the public record starts with the first commit of this repository and its releas
   of a talk of the authors (41st meeting on the science, mathematics and education of origami,
   Japan Origami Academic Society, 2026-11-14); the colours are those of Mathematica's default
   lighting, tabulated with the Wolfram Language.
-- `tools/spin_svg.py` and the animation of the four polyhedra turning that it writes, with the same
+- `tools/spin_svg.py` and the animation of the polyhedra turning that it writes, with the same
   colours; a turn takes 12 seconds, as for the polyhedron that turns in the same talk.
+- `counting/count.py`, `counting/README.md` and the targets `zdd` and `table` of the Makefile
+  (version 1.2.0).
+
+## What was copied in version 1.2.0
+
+- `counting/rotational/` (`field.py`, `polyhedron.py`, `unfolding.py`, `judge.py`) and
+  `counting/trees.py` are taken from the program `python/mope_enum/` of the working repository
+  (commit `17a93f3f5fd4765ad88de33b6ace638da7fd163b`, 2026-12-18 07:09 +0900), which computed the
+  numbers of Table 3 of the paper. The comments were translated into English, the input format was
+  changed to that of [docs/format.md](docs/format.md), and the parts that `counting/count.py` does
+  not use were removed. The arithmetic and the decisions are unchanged.
+- The ZDD program is not copied: `make zdd` fetches CountingNonoverlappingUnfoldings at a fixed
+  commit from GitHub.
 
 ## Agreement with the earlier computations
 
 The numbers that `check.py` reports agree with those recorded in the working repository, which were
 obtained with other programs:
 
-- the numbers of edge unfoldings: Q 45, CF7 585, T7 1,488, ON7 585;
-- for Q, CF7 and T7, the count of the edge unfoldings without overlap by zero-suppressed decision
-  diagrams, with the ZDD code of CountingNonoverlappingUnfoldings (Shiota et al., CCCG 2025): 0;
-- for CF7, T7 and ON7, an exact check of every edge unfolding; for Q, a check of every edge
-  unfolding in floating point;
-- the vertices of negative curvature: Q 2, CF7 3, T7 3, ON7 1.
+- the numbers of edge unfoldings: Q 45, CF7 585, T7 1,488, AT10 131,976, ON7 585;
+- the vertices of negative curvature: Q 2, CF7 3, T7 3, AT10 6, ON7 1;
+- for Q, CF7, T7 and AT10, the count of the edge unfoldings without overlap by zero-suppressed
+  decision diagrams, with the ZDD code of CountingNonoverlappingUnfoldings (Shiota et al., CCCG
+  2025): 0, with the current coordinates of CF7 and T7 and also with those of version 1.1.0;
+- for the coordinates of version 1.1.0: for CF7, T7 and ON7, an exact check of every edge
+  unfolding; for Q, a check of every edge unfolding in floating point.
+
+`counting/count.py` gives the numbers of MOPUs recorded in the working repository (Q 45, CF7 259,
+T7 477, AT10 4,601) and the same counts of zero. Its exact part is taken from the program that
+recorded them, so this agreement checks the copy, not the method; `check.py`, which shares no code
+with it, is the independent check.
 
 ## What was left out
 
-- The search programs that found the polyhedra, their logs, and the experiments that did not lead
-  to the four polyhedra.
-- Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding in
-  about a second, so nothing needs to be stored.
+- The search programs that found the polyhedra (to be added in a later version), their logs, and the
+  experiments that did not lead to the five polyhedra.
+- Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding (in
+  about two seconds for Q, CF7, T7 and ON7, and three and a half minutes for AT10), so nothing needs
+  to be stored.
 - The manuscript of the paper, and the proofs that can be followed by hand. They will appear with
   the paper.
