@@ -1,6 +1,6 @@
 # Q: the 45 edge unfoldings
 
-[All four polyhedra](README.md)
+[All polyhedra](README.md)
 
 ![The 45 edge unfoldings of Q](Q_unfoldings.svg)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write an animated SVG of the four polyhedra turning about a vertical axis (docs/img/four_polyhedra.svg).
+"""Write an animated SVG of the five polyhedra turning about a vertical axis (docs/img/five_polyhedra.svg).
 
 Usage: python3 tools/spin_svg.py [-o OUT]   (or `make figures`)
 
@@ -9,7 +9,7 @@ middle of its bounding box. A face turned away from the viewer is hidden behind 
 towards the viewer, because the surface is closed; it is drawn first. The faces turned towards the
 viewer are drawn back to front: wherever two of them overlap on the screen, the one nearer to the
 viewer at a point of the overlap is drawn later (a non-convex face is cut into the triangles of
-check.py for this test). For the four polyhedra this order never depends on the point and never has
+check.py for this test). For the five polyhedra this order never depends on the point and never has
 a cycle at the key frames; the program stops if it does. The animation is written with SVG animation
 elements (SMIL), so it plays where scripts do not run, such as in an <img> on GitHub.
 """
@@ -26,7 +26,7 @@ import unfoldings_svg as U  # noqa: E402
 
 PERIOD = 12.0          # seconds for one turn (as the polyhedron that turns in the authors' talk)
 N = 180                # key frames in one turn (2 degrees apart)
-CELL_W = 904 / 4       # width of the cell of one polyhedron, in pixels
+CELL_W = 904 / 5       # width of the cell of one polyhedron, in pixels
 DRAW_H = 200           # height of the part of a cell where the polyhedron is drawn
 LABEL_H = 48           # height of the part of a cell with its name
 FILL = 0.9             # the drawing fills this fraction of its part of the cell, in every frame
@@ -135,9 +135,9 @@ def polyhedron_svg(P, j, fr):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("-o", "--out", default=os.path.join(ROOT, "docs", "img", "four_polyhedra.svg"))
+    ap.add_argument("-o", "--out", default=os.path.join(ROOT, "docs", "img", "five_polyhedra.svg"))
     args = ap.parse_args()
-    W, H = 4 * CELL_W, DRAW_H + LABEL_H
+    W, H = len(C.EXAMPLES) * CELL_W, DRAW_H + LABEL_H
     defs, body, labels = [], [], []
     for j, name in enumerate(C.EXAMPLES):
         P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", name + ".json"))
@@ -155,7 +155,7 @@ def main():
         print("%s: %d orders of the faces in one turn" % (name, n_orders))
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %s %s" width="%d" height="%d">'
            % (U.fmt(W), U.fmt(H), round(W), round(H)),
-           "<title>The polyhedra Q, CF7, T7 and ON7, each turning about a vertical axis</title>",
+           "<title>The polyhedra %s, each turning about a vertical axis</title>" % (", ".join(C.EXAMPLES[:-1]) + " and " + C.EXAMPLES[-1]),
            '<rect width="100%" height="100%" fill="#ffffff"/>',
            '<defs><g stroke="#000000" stroke-width="%g" stroke-linejoin="round">' % (STROKE * U.UNIT), *defs, '</g></defs>',
            '<g stroke="#000000" stroke-width="%g" stroke-linejoin="round">' % (STROKE * U.UNIT), *body, '</g>',
