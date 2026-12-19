@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .claude/
+# made by make zdd and counting/count.py
+counting/build/
+counting/out/
