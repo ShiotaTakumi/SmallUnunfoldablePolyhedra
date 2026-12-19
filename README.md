@@ -14,7 +14,8 @@ are all convex, **T7**, whose faces are all triangles, and **AT10**, whose faces
 triangles, have fewer vertices and fewer faces than the earlier examples of their kinds. **ON7** has
 only one vertex of negative curvature. A second program, in [`counting/`](counting), counts the edge
 unfoldings without overlap by rotational unfolding and a ZDD, as in Section 4 of our
-[paper](#paper) (Table 3).
+[paper](#paper) (Table 3), and [`search/`](search) holds the search that found the coordinates
+(Section 3 of the paper) with the records of its runs.
 
 | Polyhedron | Kind of faces | Vertices | Faces | Vertices of negative curvature | Edge unfoldings | Overlapping |
 |---|---|---:|---:|---:|---:|---:|
@@ -139,6 +140,8 @@ The same with `make`:
 | `make figures` | Regenerates the pictures in `docs/img/`: the five polyhedra turning, the edge unfoldings of Q above, and those of CF7, T7 and ON7 in pages of 45 unfoldings; then the pages that show them on GitHub ([docs/img/README.md](docs/img/README.md)) | 22 s |
 | `make zdd` | Fetches and builds the ZDD program for `counting/` (needs git, CMake and a C++17 compiler; see [counting/README.md](counting/README.md)) | 30 s |
 | `make table` | Table 3 of the paper: `python3 counting/count.py --all` (needs mpmath) | 1.5 min |
+| `make search` | Builds the evaluators of the search in `search/` (needs a C++17 compiler; see [search/README.md](search/README.md)) | 10 s |
+| `make records` | Checks the records of the search that found the polyhedra (needs NumPy) | 15 s |
 
 Measured on macOS 27.2 (Apple M3) with Python 3.12. The tests and `check.py` for Q, CF7, T7 and ON7
 were also run with Python 3.9, with the same results.
@@ -190,6 +193,23 @@ AT10                  131,976   4,601                0
 It needs mpmath, and `make zdd` fetches and builds the ZDD program of CountingNonoverlappingUnfoldings
 at a fixed commit. Details: [counting/README.md](counting/README.md).
 
+## The search that found the polyhedra
+
+[`search/`](search) holds the program with which the coordinates of Q, CF7, T7 and AT10 were found
+(Algorithm 1 of the paper): the vertices to be made of negative curvature are fixed first, the edge
+unfoldings that must overlap by two lemmas on such vertices are set aside, and the coordinates are
+moved with CMA-ES until all the other edge unfoldings overlap. It works in floating point and proves
+nothing; its results were rounded to the integer coordinates in [`polyhedra/`](polyhedra), which
+`check.py` and `counting/` prove. It also holds the records of the runs.
+
+```bash
+make records
+```
+
+builds the evaluators (C++) and checks, with NumPy, that the last shapes of the recorded runs have all
+their edge unfoldings overlapping and that the recorded integer coordinates are those of
+`polyhedra/`. Details, and how to run the search: [search/README.md](search/README.md).
+
 ## Checking another polyhedron
 
 Write it as a JSON file with integer (or `"p/q"`) coordinates and faces listed counterclockwise
@@ -211,8 +231,8 @@ not prove that they are free of overlap: the program proves overlap, never its a
   it, and with earlier computations made with other programs in our working repository (see
   [PROVENANCE.md](PROVENANCE.md)). The tests in [`tests/`](tests) include polyhedra that do have edge
   unfoldings without overlap.
-- How the polyhedra were found (Section 3 of the paper), and proofs that can be followed by hand,
-  are not in this repository yet. The program of the search will be added in a later version.
+- The program of the search that found the polyhedra (Section 3 of the paper) and the records of its
+  runs are in [`search/`](search). Proofs that can be followed by hand are not in this repository.
 
 ## Paper
 
@@ -244,6 +264,7 @@ Takumi Shiota takes full responsibility for the contents of this repository.
 | [`check.py`](check.py) | The checker (one file, standard library only) |
 | [`polyhedra/`](polyhedra) | The five polyhedra: `Q.json`, `CF7.json`, `T7.json`, `AT10.json`, `ON7.json` |
 | [`counting/`](counting/README.md) | Counting the edge unfoldings without overlap by rotational unfolding and a ZDD (Table 3 of the paper) |
+| [`search/`](search/README.md) | The search that found the coordinates (Section 3 of the paper), and the records of its runs |
 | [`docs/polyhedra.md`](docs/polyhedra.md) | Coordinates, faces and angle sums of the five polyhedra (generated) |
 | [`docs/verification.md`](docs/verification.md) | What each step checks, how, and what has to be trusted |
 | [`docs/format.md`](docs/format.md) | The input format, and the error messages |

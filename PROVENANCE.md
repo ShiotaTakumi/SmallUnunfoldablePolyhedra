@@ -1,8 +1,9 @@
 # Provenance
 
 The five polyhedra were found and checked in a private working repository of the authors. Their
-coordinates, and the exact part of the program in [`counting/`](counting), were copied from there;
-everything else in this repository was written for its releases.
+coordinates, the exact part of the program in [`counting/`](counting), and the search with its
+records in [`search/`](search) were copied from there; everything else in this repository was
+written for its releases.
 
 ## Source of the coordinates
 
@@ -76,6 +77,23 @@ Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and 
 - The ZDD program is not copied: `make zdd` fetches CountingNonoverlappingUnfoldings at a fixed
   commit from GitHub.
 
+## What was copied in version 1.3.0
+
+- `search/python/` and `search/cpp/` are taken from `python/` and `cpp/` of the working repository
+  (commit `1ba5a26f4f1c09de5e23a0eabb9f545d524f9a51`, 2026-12-19 12:54 +0900): the search of Section 3
+  of the paper and every module it imports. The comments and messages were translated into English,
+  and `paths.py` points to the places in this repository. Otherwise the code is unchanged, with
+  three exceptions: `run.py` reads the graphs and the sets `N` from `search/records/graphs.json`
+  (the faces and sets it used before) and its self-test uses the coordinates of `polyhedra/` (the
+  expected count for T7 changed from 9 to 14 accordingly); `pick_run.py` and `round_at10.py` write to
+  `search/records/`; and `q_integerize.py` reads Q from `polyhedra/Q.json`. `search/cpp/Makefile` was
+  written anew with the targets the search needs.
+- `search/records/` are taken from `results/negcurv/` of the same commit, with their notes translated:
+  `q_run.json`, `CF7_run.json`, `T7_run.json`, `AT10_run.json`, `small_integer.json`, and
+  `new/AT10_round.json` and `new/AT10_round.log`. `graphs.json` was written from the files the search
+  read. The raw logs of the runs (`runs/negcurv/` of the working repository) are not copied.
+- `search/python/negcurv/check_records.py` and `search/README.md` were written for this release.
+
 ## Agreement with the earlier computations
 
 The numbers that `check.py` reports agree with those recorded in the working repository, which were
@@ -96,8 +114,7 @@ with it, is the independent check.
 
 ## What was left out
 
-- The search programs that found the polyhedra (to be added in a later version), their logs, and the
-  experiments that did not lead to the five polyhedra.
+- The raw logs of the search, and the experiments that did not lead to the five polyhedra.
 - Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding (in
   about two seconds for Q, CF7, T7 and ON7, and three and a half minutes for AT10), so nothing needs
   to be stored.
