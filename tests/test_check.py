@@ -1,4 +1,4 @@
-"""Tests of check.py: the four polyhedra, control polyhedra that do unfold, and invalid inputs.
+"""Tests of check.py: the polyhedra of polyhedra/, control polyhedra that do unfold, and invalid inputs.
 
 Run with `make test` or `python3 -m unittest discover -s tests -v`.
 """
@@ -32,7 +32,7 @@ Q_VERTICES = [[7, 4, 0], [-6, -3, 0], [3, 1, 0], [0, 0, 0], [3, 2, 1]]
 Q_FACES = [[3, 2, 1, 0], [4, 0, 1], [4, 1, 2], [4, 2, 3], [4, 3, 0]]
 
 
-class TheFourPolyhedra(unittest.TestCase):
+class ThePolyhedra(unittest.TestCase):
     # name: (vertices, edges, faces, spanning trees, vertices of negative curvature)
     EXPECTED = {
         "Q": (5, 8, 5, 45, ["d", "p"]),
@@ -53,12 +53,33 @@ class TheFourPolyhedra(unittest.TestCase):
                 self.assertNotIn("undecided", P.curvature)
                 self.assertTrue(P.forests_excluded)
 
+    def test_AT10_without_its_edge_unfoldings(self):
+        # AT10 has 131,976 edge unfoldings: they are checked by `make check`, not here (it takes minutes).
+        P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", "AT10.json"))
+        C.check_combinatorics(P)
+        C.check_faces(P)
+        C.check_embedding(P)
+        C.angle_sums(P)
+        self.assertEqual((len(P.V), len(P.edges), len(P.F)), (10, 24, 16))
+        self.assertEqual(C.count_spanning_trees(len(P.F), P.dual), 131976)
+        self.assertEqual([P.vname(v) for v, c in enumerate(P.curvature) if c == "negative"],
+                         ["c", "d", "f", "h", "i", "j"])
+        self.assertNotIn("undecided", P.curvature)
+        # every face angle is acute: the dot product of the two edges at the corner is positive (exact)
+        for f in P.F:
+            self.assertEqual(len(f), 3)
+            for i in range(3):
+                a, b, c = (P.V[f[(i + k) % 3]] for k in range(3))
+                self.assertGreater(C.vdot(C.vsub(a, b), C.vsub(c, b)), 0)
+
     def test_face_kinds(self):
-        kinds = {"Q": (False, False), "CF7": (True, False), "T7": (True, True), "ON7": (False, False)}
+        kinds = {"Q": (False, False), "CF7": (True, False), "T7": (True, True), "AT10": (True, True),
+                 "ON7": (False, False)}
         for name, (all_convex, all_triangles) in kinds.items():
             with self.subTest(name=name):
                 P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", name + ".json"))
-                C.analyse(P)
+                C.check_combinatorics(P)
+                C.check_faces(P)
                 self.assertEqual(all(P.convex), all_convex)
                 self.assertEqual(all(len(f) == 3 for f in P.F), all_triangles)
 
