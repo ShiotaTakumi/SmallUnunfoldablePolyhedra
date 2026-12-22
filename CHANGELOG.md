@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 (2026-12-22)
+
+- **The paper**, "The Smallest Ununfoldable Polyhedra Have Five Vertices and Five Faces" (preprint, in
+  English, 15 pages), is added: `paper/Smallest_Ununfoldable_Polyhedra.pdf`. The MIT licence of this
+  repository does not cover it.
+- The programs, the coordinates and the records are the same as in 1.4.0.
+
 ## 1.4.0 (2026-12-22)
 
 - **ATS11**, a polyhedron with 11 vertices and 18 faces, all acute triangles, that is stacked (made from a
