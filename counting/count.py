@@ -1,7 +1,7 @@
 """Count the edge unfoldings without overlap of a polyhedron, by rotational unfolding and a ZDD.
 
 This is the method of Section 2.3 of the paper, and `python3 counting/count.py --all` reproduces
-its Table 3 (Q, CF7, T7 and AT10). For each polyhedron:
+its Table 3 (Q, CF7, T7, AT10 and ATS11). For each polyhedron:
 
   1. Rotational unfolding. From every face, every simple path of the dual graph is followed depth
      first. Each path partial unfolding is laid out, and whether its two end faces overlap is
@@ -21,12 +21,12 @@ edge unfolding that overlaps contains a path partial unfolding whose end faces o
 Hirose and of DeSplinter et al.), which is found in step 1. So the count is exact.
 
 Usage:
-  python3 counting/count.py --all                      Q, CF7, T7 and AT10 (Table 3 of the paper)
+  python3 counting/count.py --all                      Q, CF7, T7, AT10, ATS11 (Table 3 of the paper)
   python3 counting/count.py polyhedra/X.json [...]     any polyhedra in the format of docs/format.md
 Options:
   --zdd PATH       the ZDD program (default: counting/build/spanning_tree_zdd)
   --brute-force    also enumerate all spanning trees in Python and count those without overlap,
-                   as a check of the ZDD (slow for AT10)
+                   as a check of the ZDD (slow for AT10 and ATS11)
   --out DIR        where to write the files (default: counting/out)
 
 For each polyhedron it writes <out>/<name>/polyhedron.grh (the edges "u v", one per line, the input
@@ -49,7 +49,7 @@ from rotational.polyhedron import Polyhedron      # noqa: E402
 from rotational.unfolding import PathUnfolder     # noqa: E402
 import trees                                      # noqa: E402
 
-TABLE3 = ["Q", "CF7", "T7", "AT10"]
+TABLE3 = ["Q", "CF7", "T7", "AT10", "ATS11"]
 ZDD = os.path.join(HERE, "build", "spanning_tree_zdd")
 
 
