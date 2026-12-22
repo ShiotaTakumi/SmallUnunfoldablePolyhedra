@@ -10,8 +10,10 @@ from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import check as C  # noqa: E402
+import stacked_check as S  # noqa: E402
 
 
 def analyse(vertices, faces, name="test"):
@@ -52,17 +54,26 @@ class ThePolyhedra(unittest.TestCase):
                 self.assertNotIn("undecided", P.curvature)
                 self.assertTrue(P.forests_excluded)
 
-    def test_AT10_without_its_edge_unfoldings(self):
-        # AT10 has 131,976 edge unfoldings: they are checked by `make check`, not here (it takes minutes).
-        P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", "AT10.json"))
+    # Their edge unfoldings are checked by `make check`, not here (it takes minutes).
+    EXPECTED_ACUTE = {
+        "AT10": (10, 24, 16, 131976, ["c", "d", "f", "h", "i", "j"]),
+        "ATS11": (11, 27, 18, 495360, ["a", "b", "c", "d", "e", "f", "g"]),
+    }
+
+    def test_AT10_and_ATS11_without_their_edge_unfoldings(self):
+        for name, expected in self.EXPECTED_ACUTE.items():
+            with self.subTest(name=name):
+                self.check_acute(name, *expected)
+
+    def check_acute(self, name, nv, ne, nf, trees, negative):
+        P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", name + ".json"))
         C.check_combinatorics(P)
         C.check_faces(P)
         C.check_embedding(P)
         C.angle_sums(P)
-        self.assertEqual((len(P.V), len(P.edges), len(P.F)), (10, 24, 16))
-        self.assertEqual(C.count_spanning_trees(len(P.F), P.dual), 131976)
-        self.assertEqual([P.vname(v) for v, c in enumerate(P.curvature) if c == "negative"],
-                         ["c", "d", "f", "h", "i", "j"])
+        self.assertEqual((len(P.V), len(P.edges), len(P.F)), (nv, ne, nf))
+        self.assertEqual(C.count_spanning_trees(len(P.F), P.dual), trees)
+        self.assertEqual([P.vname(v) for v, c in enumerate(P.curvature) if c == "negative"], negative)
         self.assertNotIn("undecided", P.curvature)
         # every face angle is acute: the dot product of the two edges at the corner is positive (exact)
         for f in P.F:
@@ -72,7 +83,8 @@ class ThePolyhedra(unittest.TestCase):
                 self.assertGreater(C.vdot(C.vsub(a, b), C.vsub(c, b)), 0)
 
     def test_face_kinds(self):
-        kinds = {"Q": (False, False), "CF7": (True, False), "T7": (True, True), "AT10": (True, True)}
+        kinds = {"Q": (False, False), "CF7": (True, False), "T7": (True, True), "AT10": (True, True),
+                 "ATS11": (True, True)}
         for name, (all_convex, all_triangles) in kinds.items():
             with self.subTest(name=name):
                 P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", name + ".json"))
@@ -80,6 +92,35 @@ class ThePolyhedra(unittest.TestCase):
                 C.check_faces(P)
                 self.assertEqual(all(P.convex), all_convex)
                 self.assertEqual(all(len(f) == 3 for f in P.F), all_triangles)
+
+
+class Stacked(unittest.TestCase):
+    """tools/stacked_check.py: ATS11 is stacked; polyhedra that are not are recognized."""
+
+    def test_ATS11_is_stacked(self):
+        P = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", "ATS11.json"))
+        r = S.analyse(P.V, P.F)
+        self.assertTrue(r["stacked"])
+        self.assertEqual(len(r["tetrahedra"]), 8)
+        self.assertEqual((r["failed"], r["crossing"]), ([], []))
+
+    def test_graphs_that_are_not_stacked(self):
+        AT10 = C.Polyhedron.load(os.path.join(ROOT, "polyhedra", "AT10.json"))
+        for name, (V, F, stuck) in {"AT10": (AT10.V, AT10.F, 8), "octahedron": OCTAHEDRON + (8,), "cube": CUBE + (6,)}.items():
+            with self.subTest(name=name):
+                r = S.analyse(V, F)
+                self.assertEqual((r["stacked"], r["tetrahedra"], r["stuck"]), (False, None, stuck))
+
+    def test_a_dent_is_not_stacked(self):
+        # A tetrahedron with a vertex above one face is stacked; with the vertex pushed in, it is not.
+        V, F = TETRAHEDRON
+        faces = F[:3] + [[1, 2, 4], [2, 3, 4], [3, 1, 4]]
+        self.assertTrue(S.analyse(V + [[1, 1, 1]], faces)["stacked"])
+        inside = ["1/5", "1/5", "1/5"]
+        P = C.Polyhedron({"vertices": V + [inside], "faces": faces})
+        r = S.analyse(P.V, P.F)
+        self.assertFalse(r["stacked"])
+        self.assertLess(min(r["volumes6"]), 0)
 
 
 class Controls(unittest.TestCase):
