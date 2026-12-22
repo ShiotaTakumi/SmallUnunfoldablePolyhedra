@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0 (2026-12-22)
+
+- **ATS11**, a polyhedron with 11 vertices and 18 faces, all acute triangles, that is stacked (made from a
+  tetrahedron by gluing tetrahedra to it face to face), all of whose edge unfoldings overlap
+  (`polyhedra/ATS11.json`). `check.py --all` checks it too (its 495,360 edge unfoldings take about ten
+  minutes), and `make table` counts its edge unfoldings without overlap (zero).
+- **`tools/stacked_check.py`**: checks exactly that a polyhedron is stacked. The tests cover ATS11
+  (without its edge unfoldings) and this check.
+- **`search/`**: the search for ATS11 (`run.py` with the constraint that the shape is stacked, and
+  `round_ats11.py`), and the records of the run it was rounded from.
+- Pictures: ATS11 is added to `docs/img/polyhedra_turning.svg`. It has no animation of its edge
+  unfoldings (too many).
+
 ## 1.3.0 (2026-12-19)
 
 - **`search/`**: the search that found the coordinates of Q, CF7, T7 and AT10 (Section 3 and
