@@ -1,7 +1,7 @@
 # Counting the edge unfoldings without overlap
 
 This folder reproduces **Table 3** of the paper ([see the README](../README.md#paper)): for each of
-Q, CF7, T7 and AT10, the number of edge
+Q, CF7, T7, AT10 and ATS11, the number of edge
 unfoldings, the number of MOPUs, and the number of edge unfoldings without overlap (zero). It is the
 method of Shiota et al. [SEG+25], as described in Section 2.3 of the paper: rotational unfolding
 [SS24] finds the path partial unfoldings whose two end faces overlap, and a zero-suppressed binary
@@ -39,9 +39,10 @@ Q                          45      45                0
 CF7                       585     259                0
 T7                      1,488     477                0
 AT10                  131,976   4,601                0
+ATS11                 495,360   7,824                0
 ```
 
-It takes about 1.5 minutes, almost all for AT10. `--brute-force` also enumerates all spanning trees
+It takes about 3 minutes, almost all for AT10 and ATS11. `--brute-force` also enumerates all spanning trees
 in Python and counts those without overlap, as a check of the ZDD; it gives the same numbers. Any
 other polyhedron in the format of [docs/format.md](../docs/format.md) can be given instead of
 `--all`: `python3 counting/count.py my_polyhedron.json`.

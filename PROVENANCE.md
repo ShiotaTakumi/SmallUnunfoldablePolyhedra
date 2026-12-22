@@ -11,6 +11,16 @@ Private repository `UnunfoldablePolyhedra`. The commit dates of a private reposi
 checked from outside; the public record starts with the first commit of this repository and its
 releases.
 
+Version 1.4.0 (ATS11), commit `a2853b45c78908b8983a66f041e7f576ebff5529` (2026-12-22; the source file
+was last changed in commit `b7679db5f4d8af482369e9e8ce15d1054c3b84b9`, 2026-12-22 15:46 +0900):
+
+| Here | Taken from | SHA-256 of the source file |
+|---|---|---|
+| `polyhedra/ATS11.json` | `results/negcurv/new/AST11.json` | `3abc889b57f51b4fb25257e29f82be74be91e9194da75eb2b71ed5471d0fa969` |
+
+In the working repository this polyhedron has the provisional name AST11. The vertices are the same
+integers in the same order, and the faces the same lists.
+
 Version 1.2.0 (CF7, T7 and AT10), commit `2b7bd1abe7619818fed93d21e0dacecda38a0f06` (2026-12-19; the
 three source files were last changed in commit `a47542fc6792540725f8bf794f72672bb9cd23aa`,
 2026-12-18 09:32 +0900):
@@ -96,21 +106,34 @@ Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and 
 - ON7 (`polyhedra/ON7.json` and the animations of its edge unfoldings) was removed in version 1.3.0.
   What this file says about ON7 concerns versions 1.0.0 to 1.2.0.
 
+## What was added in version 1.4.0
+
+- `search/python/negcurv/run.py`, `pick_run.py` and `round_ats11.py` (there `round_ast11.py`), the class
+  `Stack` of `search/python/acute/lr_stacked.py`, and the records `ATS11_run.json`, `ATS11_round.json` and
+  `ATS11_round.log` in `search/records/` are taken from the working repository at the commit above. The
+  comments were translated, and the name AST11 was changed to ATS11; `ATS11_round.json` leaves out the
+  faces, which are in `graphs.json`. The code for CF7, T7 and AT10 is unchanged. The self-test of
+  `run.py` now covers ATS11 too.
+- `tools/stacked_check.py` was written for this release. The removal of vertices of degree 3 and the
+  separating planes are taken from `python/acute/stacked_check.py` of the working repository; the check of
+  every polyhedron on the way with `check.py` is new.
+
 ## Agreement with the earlier computations
 
 The numbers that `check.py` reports agree with those recorded in the working repository, which were
 obtained with other programs:
 
-- the numbers of edge unfoldings: Q 45, CF7 585, T7 1,488, AT10 131,976, ON7 585;
-- the vertices of negative curvature: Q 2, CF7 3, T7 3, AT10 6, ON7 1;
-- for Q, CF7, T7 and AT10, the count of the edge unfoldings without overlap by zero-suppressed
+- the numbers of edge unfoldings: Q 45, CF7 585, T7 1,488, AT10 131,976, ATS11 495,360, ON7
+  585;
+- the vertices of negative curvature: Q 2, CF7 3, T7 3, AT10 6, ATS11 7, ON7 1;
+- for Q, CF7, T7, AT10 and ATS11, the count of the edge unfoldings without overlap by zero-suppressed
   decision diagrams, with the ZDD code of CountingNonoverlappingUnfoldings (Shiota et al., CCCG
   2025): 0, with the current coordinates of CF7 and T7 and also with those of version 1.1.0;
 - for the coordinates of version 1.1.0: for CF7, T7 and ON7, an exact check of every edge
   unfolding; for Q, a check of every edge unfolding in floating point.
 
 `counting/count.py` gives the numbers of MOPUs recorded in the working repository (Q 45, CF7 259,
-T7 477, AT10 4,601) and the same counts of zero. Its exact part is taken from the program that
+T7 477, AT10 4,601, ATS11 7,824) and the same counts of zero. Its exact part is taken from the program that
 recorded them, so this agreement checks the copy, not the method; `check.py`, which shares no code
 with it, is the independent check.
 
@@ -118,7 +141,7 @@ with it, is the independent check.
 
 - The raw logs of the search, and the experiments that did not lead to the polyhedra.
 - Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding (in
-  about two seconds for Q, CF7 and T7, and three and a half minutes for AT10), so nothing needs
+  about two seconds for Q, CF7 and T7, and in minutes for AT10 and ATS11), so nothing needs
   to be stored.
 - The manuscript of the paper, and the proofs that can be followed by hand. They will appear with
   the paper.

@@ -14,12 +14,13 @@ ZDD_DIR = counting/build
 
 all: check test
 
-# Check the four polyhedra: exit status 0 if every edge unfolding of each of them overlaps (AT10 takes minutes).
+# Check the five polyhedra: exit status 0 if every edge unfolding of each of them overlaps (AT10 and ATS11 take
+# minutes).
 check:
 	$(PYTHON) check.py --all
 
-# The tests: the four polyhedra (AT10 without its edge unfoldings), polyhedra that do unfold, invalid inputs,
-# the arithmetic.
+# The tests: the five polyhedra (AT10 and ATS11 without their edge unfoldings), whether they are stacked,
+# polyhedra that do unfold, invalid inputs, the arithmetic.
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
@@ -27,10 +28,10 @@ test:
 docs:
 	$(PYTHON) tools/polyhedra_md.py > docs/polyhedra.md
 
-# Regenerate the pictures: docs/img/polyhedra_turning.svg (the four polyhedra turning, at the top of
+# Regenerate the pictures: docs/img/polyhedra_turning.svg (the five polyhedra turning, at the top of
 # README.md); the animations of the edge unfoldings: docs/img/Q_unfoldings.svg (shown in README.md),
-# and pages of 45 for CF7 and T7 in docs/img/<name>_unfoldings/ (AT10 has too many edge
-# unfoldings to animate); then the Markdown pages that show
+# and pages of 45 for CF7 and T7 in docs/img/<name>_unfoldings/ (AT10 and ATS11 have too
+# many edge unfoldings to animate); then the Markdown pages that show
 # them on GitHub (docs/img/README.md and one page for each SVG). docs/unfoldings.html shows the same.
 figures:
 	$(PYTHON) tools/spin_svg.py
@@ -49,7 +50,7 @@ $(ZDD_DIR)/spanning_tree_zdd:
 	cmake --build $(ZDD_DIR)/cmake
 	cp $(ZDD_DIR)/cmake/spanning_tree_zdd $@
 
-# Table 3 of the paper: rotational unfolding and the ZDD for Q, CF7, T7 and AT10.
+# Table 3 of the paper: rotational unfolding and the ZDD for Q, CF7, T7, AT10 and ATS11.
 table: zdd
 	$(PYTHON) counting/count.py --all
 
