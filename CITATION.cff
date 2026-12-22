@@ -42,6 +42,9 @@ identifiers:
     value: 10.5281/zenodo.24837762
     description: "All versions (the DOI to cite in general)"
   - type: doi
+    value: 10.5281/zenodo.25518648
+    description: "Version 1.4.0"
+  - type: doi
     value: 10.5281/zenodo.25417950
     description: "Version 1.3.0"
   - type: doi

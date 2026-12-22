@@ -296,6 +296,7 @@ all of them. Takumi Shiota takes full responsibility for the contents of this re
 - To cite this repository: [CITATION.cff](CITATION.cff) (GitHub shows it under "Cite this
   repository"). Archived at Zenodo: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24837762.svg)](https://doi.org/10.5281/zenodo.24837762)
   - All versions: <https://doi.org/10.5281/zenodo.24837762>
+  - Version 1.4.0 (2026-12-22): <https://doi.org/10.5281/zenodo.25518648>
   - Version 1.3.0 (2026-12-19): <https://doi.org/10.5281/zenodo.25417950>
   - Version 1.2.0 (2026-12-19): <https://doi.org/10.5281/zenodo.25417328>
   - Version 1.1.0 (2026-12-05): <https://doi.org/10.5281/zenodo.24852238>
