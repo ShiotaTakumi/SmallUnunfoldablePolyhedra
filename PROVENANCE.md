@@ -118,6 +118,13 @@ Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and 
   separating planes are taken from `python/acute/stacked_check.py` of the working repository; the check of
   every polyhedron on the way with `check.py` is new.
 
+## What was added in version 1.5.0
+
+- `paper/Smallest_Ununfoldable_Polyhedra.pdf`, the paper in English, built on 2026-12-22 from the
+  manuscript in the working repository at commit `0561aa3bb3e1f46e5a889080c064ee69fa41a0c8`. SHA-256 of
+  the PDF: `bd2983b689a54dc25119cf8bd52a434cb92d1cb130fa7308df4614cd38863228`.
+- The programs, the coordinates and the records are those of version 1.4.0.
+
 ## Agreement with the earlier computations
 
 The numbers that `check.py` reports agree with those recorded in the working repository, which were
@@ -143,5 +150,5 @@ with it, is the independent check.
 - Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding (in
   about two seconds for Q, CF7 and T7, and in minutes for AT10 and ATS11), so nothing needs
   to be stored.
-- The manuscript of the paper, and the proofs that can be followed by hand. They will appear with
-  the paper.
+- The LaTeX source of the paper, and proofs by hand that every edge unfolding of these polyhedra
+  overlaps.

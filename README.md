@@ -43,6 +43,9 @@ unfolding overlaps is `check.py`.*
 [docs/img/README.md](docs/img/README.md).** (AT10 and ATS11 have 131,976 and 495,360 edge
 unfoldings, too many to animate.)
 
+**The paper: [paper/Smallest_Ununfoldable_Polyhedra.pdf](paper/Smallest_Ununfoldable_Polyhedra.pdf)**
+(preprint, in English, 15 pages).
+
 ## Background
 
 An **edge unfolding** of a polyhedron is obtained by cutting it along some of its edges and laying
@@ -246,15 +249,22 @@ not prove that they are free of overlap: the program proves overlap, never its a
   [PROVENANCE.md](PROVENANCE.md)). The tests in [`tests/`](tests) include polyhedra that do have edge
   unfoldings without overlap.
 - The program of the search that found the polyhedra (Section 3 of the paper) and the records of its
-  runs are in [`search/`](search). Proofs that can be followed by hand are not in this repository.
+  runs are in [`search/`](search).
+- The proof that Q has the fewest vertices and the fewest faces is in the paper (Theorem 9). Proofs by
+  hand that every edge unfolding of these polyhedra overlaps are not in this repository.
 
 ## Paper
 
-T. Kamata, T. Shiota, and R. Uehara. The minimum numbers of vertices and faces of polyhedra all of
-whose edge unfoldings overlap (in Japanese). IPSJ SIG Technical Report, Algorithms (AL211), 2026, to
-appear.
+T. Kamata, T. Shiota, and R. Uehara. The Smallest Ununfoldable Polyhedra Have Five Vertices and Five
+Faces. Preprint, 22 December 2026: [PDF](paper/Smallest_Ununfoldable_Polyhedra.pdf) (15 pages). It will
+also be posted on arXiv.
 
-"The paper" on this page and in [`counting/`](counting/README.md) means this paper. Its Table 2 lists
+A Japanese version was submitted on 22 December 2026: T. Kamata, T. Shiota, and R. Uehara. The minimum
+numbers of vertices and faces of polyhedra all of whose edge unfoldings overlap (in Japanese). IPSJ SIG
+Technical Report, Algorithms (AL211), to appear.
+
+"The paper" on this page and in [`counting/`](counting/README.md) means this paper; the sections, the
+tables and Algorithm 1 have the same numbers in the two versions. Its Table 2 lists
 the coordinates of Q, CF7, T7, AT10 and ATS11, and its Table 3 the numbers that `make table` prints.
 
 ## Talk
@@ -268,12 +278,14 @@ Academic Society, University of Tsukuba, 14 November 2026):
 
 The programs, the tests, the tools, the figures and the documents of this repository were written
 with the help of AI assistants (Claude Opus 5.6 and Claude Fable 5.2, Anthropic). The authors checked
-all of them. Takumi Shiota takes full responsibility for the contents of this repository.
+all of them. Takumi Shiota takes full responsibility for the contents of this repository. For the
+paper, see its acknowledgements.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
+| [`paper/`](paper) | The paper (PDF) |
 | [`check.py`](check.py) | The checker (one file, standard library only) |
 | [`polyhedra/`](polyhedra) | The five polyhedra: `Q.json`, `CF7.json`, `T7.json`, `AT10.json`, `ATS11.json` |
 | [`counting/`](counting/README.md) | Counting the edge unfoldings without overlap by rotational unfolding and a ZDD (Table 3 of the paper) |
@@ -301,7 +313,8 @@ all of them. Takumi Shiota takes full responsibility for the contents of this re
   - Version 1.2.0 (2026-12-19): <https://doi.org/10.5281/zenodo.25417328>
   - Version 1.1.0 (2026-12-05): <https://doi.org/10.5281/zenodo.24852238>
   - Version 1.0.0 (2026-12-05): <https://doi.org/10.5281/zenodo.24837763>
-- Licence: MIT ([LICENSE](LICENSE)). It covers the program, the coordinates and the documents.
+- Licence: MIT ([LICENSE](LICENSE)). It covers the program, the coordinates and the documents, but
+  not the paper in [`paper/`](paper), for which no licence is granted.
 
 ## References
 
