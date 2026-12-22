@@ -25,11 +25,13 @@ import check as C  # noqa: E402
 CELL_W, CELL_H = 904 / 9, 105   # size of a cell in pixels (the picture of Q is 9 x 5 cells)
 AZ, EL = math.radians(330), 0.7   # direction of the oblique view of the closed polyhedron Q
 # For the other polyhedra, the closed polyhedron is seen from the direction of view (a) of its figure
-# in the paper (a vector pointing to the viewer; the vertical of the picture is the z-axis).
+# in the paper (a vector pointing to the viewer; the vertical of the picture is the z-axis). ATS11 is seen
+# from another direction, chosen for tools/spin_svg.py.
 CLOSED_VIEWS = {
     "CF7": (4988 / 10000, -8639 / 10000, -698 / 10000),
     "T7": (-3542 / 10000, -9152 / 10000, 1923 / 10000),
     "AT10": (-2366 / 10000, -9491 / 10000, -2079 / 10000),
+    "ATS11": (6917 / 10000, -6917 / 10000, 2079 / 10000),
 }
 FILL = 0.92                  # the drawing fills this fraction of its cell
 LAST = 0.9                   # the order in which faces are drawn is frozen after this much of the opening

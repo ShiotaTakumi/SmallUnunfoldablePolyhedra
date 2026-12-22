@@ -3,9 +3,9 @@
 This folder holds animations of all edge unfoldings of Q, CF7 and T7, written by
 [`tools/unfoldings_svg.py`](../../tools/unfoldings_svg.py), and the pages that show them, written by
 [`tools/unfoldings_md.py`](../../tools/unfoldings_md.py) (`make figures` runs both). Do not edit them
-by hand. AT10 has 131,976 edge unfoldings, too many to animate; `python3 check.py -v polyhedra/AT10.json`
-lists them. The folder also holds [`polyhedra_turning.svg`](polyhedra_turning.svg), the four
-polyhedra turning, written by [`tools/spin_svg.py`](../../tools/spin_svg.py).
+by hand. AT10 and ATS11 have 131,976 and 495,360 edge unfoldings, too many to animate;
+`python3 check.py -v polyhedra/AT10.json` (or `ATS11.json`) lists them. The folder also holds
+[`polyhedra_turning.svg`](polyhedra_turning.svg), the five polyhedra turning, written by [`tools/spin_svg.py`](../../tools/spin_svg.py).
 
 Each picture shows up to 45 edge unfoldings on a grid of 9 &times; 5 cells, read row by row in the
 order of `python3 check.py -v polyhedra/NAME.json`. In each cell the closed polyhedron opens into

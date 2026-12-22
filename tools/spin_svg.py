@@ -9,7 +9,7 @@ middle of its bounding box. A face turned away from the viewer is hidden behind 
 towards the viewer, because the surface is closed; it is drawn first. The faces turned towards the
 viewer are drawn back to front: wherever two of them overlap on the screen, the one nearer to the
 viewer at a point of the overlap is drawn later (a non-convex face is cut into the triangles of
-check.py for this test). For the four polyhedra this order never depends on the point and never has
+check.py for this test). For the five polyhedra this order never depends on the point and never has
 a cycle at the key frames; the program stops if it does. The animation is written with SVG animation
 elements (SMIL), so it plays where scripts do not run, such as in an <img> on GitHub.
 """
