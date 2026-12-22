@@ -1,19 +1,25 @@
-"""For the polyhedral graphs of CF7, T7 and AT10, fix the set N of vertices to be made of negative curvature, and search for a shape all of whose edge unfoldings overlap (the procedure of Section 3 of the paper).
+"""For the polyhedral graphs of CF7, T7, AT10 and ATS11, fix the set N of vertices to be made of negative curvature, and search for a shape all of whose edge unfoldings overlap (the procedure of Section 3 of the paper).
 
 The procedure (Algorithm 1 of the paper; for Q see q_search.py):
   1. Remove the edge unfoldings that cut only one edge at some vertex of N (once, at the start).
   2. From a round shape (vertices placed on a sphere and moved at random; shapes where faces intersect are discarded), move it until the vertices of N have negative curvature (stage A).
-     The condition on the faces (convex faces for CF7, acute faces for AT10) is also satisfied here.
+     The condition on the faces (convex faces for CF7, acute faces for AT10, acute faces and a stacked polyhedron for ATS11) is also satisfied here.
   3. For each shape, compute the angles, and remove the edge unfoldings in which some faces around a vertex that stay joined (not cut apart) have an angle sum above 360 degrees.
      Make J = sum max(0, 0.02 - depth of overlap) over the rest small with CMA-ES (stage B; the curvature of N and the condition on the faces are constraints that may not be broken).
   4. Half of the runs take one of the best shapes so far (the top 12, counting shapes from the same start once), move it a little, and do stage B again.
-The removed edge unfoldings are also unfolded and asserted to overlap (depth > 0); for AT10, which is heavy, once every 200 shapes. Measured in floating point only; this is not a proof.
+The removed edge unfoldings are also unfolded and asserted to overlap (depth > 0); for AT10 and ATS11, which are heavy, once every 200 shapes. Measured in floating point only; this is not a proof.
 
 Usage: python3 python/negcurv/run.py test
        python3 python/negcurv/run.py run <seconds> <group> [<group> ...]     a group is "processes:name[=hits],name[=hits],...";
                                                                              when a name has that many hits, the processes move to the next name. Example: 2:CF7=20,AT10
         python3 python/negcurv/run.py summ
 Output: runs/negcurv/<name>_<seed>.jsonl (each run, with its intermediate shapes), <name>_<seed>.idx (the list used to continue from earlier runs)
+
+ATS11 (11 vertices, 18 faces: a hexagonal pyramid with spikes on 4 of its side faces) is searched in the same way as AT10, with one more constraint that may not
+be broken: the 8 tetrahedra given by the graph all point outwards (least height / diameter at least HMIN) and do not enter each other (Stack in python/acute/lr_stacked.py).
+Also, for ATS11 only, the value given to a shape that breaks a constraint is raised by twice the number T of edge unfoldings to be checked (self.pen):
+T = 13,047 is large, and J exceeds 500, the least value of such a shape, so a shape that breaks a constraint would count as better otherwise.
+For CF7, T7 and AT10, self.pen = 0.
 """
 import glob
 import json
@@ -39,9 +45,11 @@ from unfold import orient_faces  # noqa: E402
 
 # The upper bound on the angles of acute faces (degrees); it can be changed with the environment variable NEGCURV_AMAX
 MARGIN, EMB, THR, AMAX = 0.02, 0.01, math.radians(2.0), math.radians(float(os.environ.get("NEGCURV_AMAX", "89.5")))
+HMIN = 0.003                 # ATS11: the lower bound on the least height / diameter of a tetrahedron (so that its orientation survives the rounding to integers)
 CASES = {"CF7": dict(kind="convex", evals=20000, sigma=[0.05, 0.2, 0.5]),
          "T7": dict(kind="triangle", evals=12000, sigma=[0.05, 0.2, 0.5]),
-         "AT10": dict(kind="acute", evals=4000, sigma=[0.01, 0.03, 0.08])}
+         "AT10": dict(kind="acute", evals=4000, sigma=[0.01, 0.03, 0.08]),
+         "ATS11": dict(kind="acute", evals=4000, sigma=[0.01, 0.03, 0.08], stacked=True)}
 OUT = runs("negcurv")
 
 
@@ -58,6 +66,10 @@ class Case:
         self.kind, self.N = kind, list(N)
         self.F = [list(map(int, f)) for f in orient_faces(faces)]
         self.n = n = 1 + max(max(f) for f in self.F)
+        self.stack, self.pen = None, 0.0
+        if name and CASES[name].get("stacked"):
+            from lr_stacked import Stack                        # finds the tetrahedra from the graph, and measures how far a shape is from being stacked
+            self.stack = Stack(n, self.F)
         if kind == "acute":
             deg = np.bincount(np.array(self.F).ravel(), minlength=n)
             assert all(deg[v] >= 5 for v in self.N)             # with acute faces, a vertex of negative curvature has degree 5 or more
@@ -75,6 +87,8 @@ class Case:
             self.ev = Reduced(self.full, self.keep)
             edges, trees = [tuple(e) for e in self.ev.edges], [sorted(t) for t in self.ev.trees]
         self.T, self.calls = len(trees), 0
+        if self.stack is not None:
+            self.pen = 2.0 * self.T                             # makes the value of a shape that breaks a constraint larger than any J
         cut = np.zeros((self.T, len(edges)), bool)
         for i, t in enumerate(trees):
             cut[i, np.asarray(t, int)] = True
@@ -118,12 +132,13 @@ class Case:
         else:
             rc, s, emb, _ = self.ev.evaluate(V)
         if rc != 0 or emb < EMB:
-            return 1e4 + 1e2 * (EMB - max(emb, -1.0)), None, None
+            return self.pen + 1e4 + 1e2 * (EMB - max(emb, -1.0)), None, None
         t = self.angles(V)
         over = float(np.maximum(0.0, t - AMAX).sum()) if self.kind == "acute" else 0.0
         lack = float(np.maximum(0.0, 2 * math.pi + neg - (self.Mv @ t)[self.N]).sum())
-        if over > 0 or lack > 0:
-            return 5e2 + 1e3 * over + 1e2 * lack, None, None
+        sv = self.stack.measure(V, HMIN)[0] if self.stack is not None else 0.0     # how far from being stacked (ATS11 only)
+        if over > 0 or lack > 0 or sv > 0:
+            return self.pen + 5e2 + 1e3 * over + 1e2 * lack + 1e3 * sv, None, None
         if only_angles:
             return 0.0, True, None
         ex = self.joined[self.M @ t > 2 * math.pi + THR].any(0)
@@ -138,7 +153,7 @@ class Case:
         return float(np.maximum(0.0, MARGIN - s[~ex]).sum()), s.copy(), ex
 
     def open(self, V, which):
-        """AT10: unfold only the edge unfoldings with the numbers which, and return their depths of overlap."""
+        """AT10 and ATS11: unfold only the edge unfoldings with the numbers which, and return their depths of overlap."""
         ev, sc = self.ev, np.zeros(len(which))
         trees = np.ascontiguousarray(ev.trees[which])
         V = np.ascontiguousarray(V, dtype=float).ravel()
@@ -159,7 +174,7 @@ class Case:
                 V = V + rng.normal(0, rng.choice([0.02, 0.1, 0.2]), V.shape)
                 xs = [gauge(V), gauge(V * np.array([1, 1, -1]))]
             for x in xs:
-                if self.value(self.build(x), -10.0, True)[0] < 1e4:
+                if self.value(self.build(x), -10.0, True)[0] < self.pen + 1e4:
                     return x
 
 
@@ -241,7 +256,7 @@ def worker(a):
 
 def test():
     # at the coordinates of polyhedra/: (edge unfoldings, left after the first removal, left after the removal by the angle sums)
-    want = {"CF7": (585, 163, 0), "T7": (1488, 382, 14), "AT10": (131976, 6696, 746)}
+    want = {"CF7": (585, 163, 0), "T7": (1488, 382, 14), "AT10": (131976, 6696, 746), "ATS11": (495360, 13047, 716)}
     for name in CASES:
         P, rng = Case(name), np.random.default_rng(1)
         t = P.angles(P.V0)

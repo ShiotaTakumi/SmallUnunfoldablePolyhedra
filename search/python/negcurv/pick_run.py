@@ -44,6 +44,10 @@ def all_overlap(P, V):
     """Of all edge unfoldings (including those removed at the start), the number without overlap, and the total."""
     if P.full is not None:
         s = P.full.evaluate(V)[1]
+    elif P.n > 10:
+        # CEvaluator cannot handle the 495,360 spanning trees of ATS11 (11 vertices): use the evaluator of the LR trees with every vertex as a spike, which gives all spanning trees
+        from lr_eval import LREvaluator
+        s = LREvaluator(P.F, P.n, list(range(P.n))).evaluate(V)
     else:
         from ceval import CEvaluator
         s = CEvaluator(P.F, P.n).evaluate(V)[1]
@@ -77,15 +81,15 @@ def main():
             J, s, ex = P.value(V)
             if s is None:                                       # skip shapes that touch a constraint slightly because the coordinates were rounded for the log
                 continue
-            if name == "AT10":
+            if P.kind == "acute":
                 s = P.ev.evaluate(V)
             st = np.where(ex, 2, np.where(s > 1e-9, 1, 0)).astype(np.uint8)
             keys.append(dict(e=base + k["e"], run=j, V=np.round(V, 5).tolist(), free=int((st == 0).sum()), ex=int(ex.sum()), st=st))
         base += q["evals"]
     A = [dict(e=k["e"], V=np.round(P.build(np.array(k["x"])), 5).tolist()) for k in c[0]["A"]]
     st = np.array([k.pop("st") for k in keys])
-    edges = [list(map(int, e)) for e in (P.ev.E if name == "AT10" else P.ev.edges)]
-    trees = P.ev.trees.tolist() if name == "AT10" else [sorted(map(int, t)) for t in P.ev.trees]
+    edges = [list(map(int, e)) for e in (P.ev.E if P.kind == "acute" else P.ev.edges)]
+    trees = P.ev.trees.tolist() if P.kind == "acute" else [sorted(map(int, t)) for t in P.ev.trees]
     out = dict(name=name, faces=P.F, N=P.N, total=total, T=P.T, thr=360 + math.degrees(THR), depth=depth, runs=len(c), evals=base, ids=[q["id"] for q in c],
                edges=edges, trees="".join(chr(48 + e) for t in trees for e in t), A=A, B=keys,
                status=base64.b64encode(zlib.compress(st.tobytes(), 9)).decode(), paper=np.round(P.V0, 5).tolist())
