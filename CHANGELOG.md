@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.1 (2026-12-24)
+
+- **The paper** is revised (`paper/Smallest_Ununfoldable_Polyhedra.pdf`, built on 23 December 2026, 15
+  pages). Section 1 now defines an overlapping edge unfolding and shows one in a new Figure 1 (a regular
+  12-gonal prism), so the numbers of the other figures go up by one. The smallest known convex
+  polyhedron all of whose edge unfoldings overlap, mentioned there, is now the one with 62 vertices and
+  78 faces. The paragraph on stacked polyhedra and a few sentences of Sections 3 and 5 are reworded, and
+  the figure of T7 is larger. The theorems, Algorithm 1, the tables and the coordinates are unchanged.
+- The programs, the coordinates and the records are the same as in 1.4.0.
+
 ## 1.5.0 (2026-12-22)
 
 - **The paper**, "The Smallest Ununfoldable Polyhedra Have Five Vertices and Five Faces" (preprint, in
