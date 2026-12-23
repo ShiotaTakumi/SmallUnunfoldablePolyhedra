@@ -256,8 +256,8 @@ not prove that they are free of overlap: the program proves overlap, never its a
 ## Paper
 
 T. Kamata, T. Shiota, and R. Uehara. The Smallest Ununfoldable Polyhedra Have Five Vertices and Five
-Faces. Preprint, 22 December 2026: [PDF](paper/Smallest_Ununfoldable_Polyhedra.pdf) (15 pages). It will
-also be posted on arXiv.
+Faces. Preprint, 22 December 2026, revised 23 December 2026:
+[PDF](paper/Smallest_Ununfoldable_Polyhedra.pdf) (15 pages). It will also be posted on arXiv.
 
 A Japanese version was submitted on 22 December 2026: T. Kamata, T. Shiota, and R. Uehara. The minimum
 numbers of vertices and faces of polyhedra all of whose edge unfoldings overlap (in Japanese). IPSJ SIG

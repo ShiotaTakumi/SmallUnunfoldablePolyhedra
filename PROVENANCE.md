@@ -125,6 +125,13 @@ Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and 
   the PDF: `bd2983b689a54dc25119cf8bd52a434cb92d1cb130fa7308df4614cd38863228`.
 - The programs, the coordinates and the records are those of version 1.4.0.
 
+## What was changed in version 1.5.1
+
+- `paper/Smallest_Ununfoldable_Polyhedra.pdf` was replaced by the revised paper, built on 2026-12-23 from
+  the manuscript in the working repository at commit `b5232073ad00ef433d5dde33873f6b8adadffa8f`. SHA-256
+  of the PDF: `0aaf3738de12889e3b46168fc38f4472cd14e47d5f94d33c4ac7dc5bdf66f5ff`.
+- The programs, the coordinates and the records are those of version 1.4.0.
+
 ## Agreement with the earlier computations
 
 The numbers that `check.py` reports agree with those recorded in the working repository, which were
