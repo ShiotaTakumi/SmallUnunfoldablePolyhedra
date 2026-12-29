@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (2026-12-29)
+
+- **The paper is on arXiv**: [arXiv:2612.42907](https://arxiv.org/abs/2612.42907). Its PDF (`paper/`) is
+  removed from this repository, and the documents link to arXiv instead.
+- The programs, the coordinates and the records are the same as in 1.4.0.
+
 ## 1.5.1 (2026-12-24)
 
 - **The paper** is revised (`paper/Smallest_Ununfoldable_Polyhedra.pdf`, built on 23 December 2026, 15
