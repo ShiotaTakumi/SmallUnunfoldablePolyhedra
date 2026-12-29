@@ -132,6 +132,12 @@ Version 1.0.0 (Q and ON7, which have not changed since, and the earlier CF7 and 
   of the PDF: `0aaf3738de12889e3b46168fc38f4472cd14e47d5f94d33c4ac7dc5bdf66f5ff`.
 - The programs, the coordinates and the records are those of version 1.4.0.
 
+## What was changed in version 1.6.0
+
+- `paper/Smallest_Ununfoldable_Polyhedra.pdf` was removed. The paper is on arXiv
+  ([arXiv:2612.42907](https://arxiv.org/abs/2612.42907)).
+- The programs, the coordinates and the records are those of version 1.4.0.
+
 ## Agreement with the earlier computations
 
 The numbers that `check.py` reports agree with those recorded in the working repository, which were
@@ -157,5 +163,5 @@ with it, is the independent check.
 - Certificates of overlap. `check.py` recomputes a witness of overlap for every edge unfolding (in
   about two seconds for Q, CF7 and T7, and in minutes for AT10 and ATS11), so nothing needs
   to be stored.
-- The LaTeX source of the paper, and proofs by hand that every edge unfolding of these polyhedra
+- The paper (its source is on arXiv), and proofs by hand that every edge unfolding of these polyhedra
   overlaps.

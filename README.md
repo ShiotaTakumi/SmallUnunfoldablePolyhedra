@@ -43,8 +43,7 @@ unfolding overlaps is `check.py`.*
 [docs/img/README.md](docs/img/README.md).** (AT10 and ATS11 have 131,976 and 495,360 edge
 unfoldings, too many to animate.)
 
-**The paper: [paper/Smallest_Ununfoldable_Polyhedra.pdf](paper/Smallest_Ununfoldable_Polyhedra.pdf)**
-(preprint, in English, 15 pages).
+**The paper: [arXiv:2612.42907](https://arxiv.org/abs/2612.42907)** (in English, 15 pages).
 
 ## Background
 
@@ -256,8 +255,8 @@ not prove that they are free of overlap: the program proves overlap, never its a
 ## Paper
 
 T. Kamata, T. Shiota, and R. Uehara. The Smallest Ununfoldable Polyhedra Have Five Vertices and Five
-Faces. Preprint, 22 December 2026, revised 23 December 2026:
-[PDF](paper/Smallest_Ununfoldable_Polyhedra.pdf) (15 pages). It will also be posted on arXiv.
+Faces. [arXiv:2612.42907](https://arxiv.org/abs/2612.42907), December 2026 (15 pages). Versions 1.5.0 and
+1.5.1 of this repository contained earlier versions of its PDF.
 
 A Japanese version was submitted on 22 December 2026: T. Kamata, T. Shiota, and R. Uehara. The minimum
 numbers of vertices and faces of polyhedra all of whose edge unfoldings overlap (in Japanese). IPSJ SIG
@@ -285,7 +284,6 @@ paper, see its acknowledgements.
 
 | Path | Contents |
 |---|---|
-| [`paper/`](paper) | The paper (PDF) |
 | [`check.py`](check.py) | The checker (one file, standard library only) |
 | [`polyhedra/`](polyhedra) | The five polyhedra: `Q.json`, `CF7.json`, `T7.json`, `AT10.json`, `ATS11.json` |
 | [`counting/`](counting/README.md) | Counting the edge unfoldings without overlap by rotational unfolding and a ZDD (Table 3 of the paper) |
@@ -315,8 +313,8 @@ paper, see its acknowledgements.
   - Version 1.2.0 (2026-12-19): <https://doi.org/10.5281/zenodo.25417328>
   - Version 1.1.0 (2026-12-05): <https://doi.org/10.5281/zenodo.24852238>
   - Version 1.0.0 (2026-12-05): <https://doi.org/10.5281/zenodo.24837763>
-- Licence: MIT ([LICENSE](LICENSE)). It covers the program, the coordinates and the documents, but
-  not the paper in [`paper/`](paper), for which no licence is granted.
+- Licence: MIT ([LICENSE](LICENSE)). It covers the program, the coordinates and the documents.
+  The paper is not in this repository; it is on arXiv under CC BY 4.0.
 
 ## References
 
